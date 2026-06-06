@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ReloCanada — Immigration &amp; Relocation Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* RockStoneX-inspired light: warm off-white base, deep ink, green primary */
+  --ink:#0B1220;--ink2:#1A2236;--ink3:#2A3350;
+  --navy:#0B1220;--navy-light:#1A2236;--navy-dim:rgba(11,18,32,.06);
+  --green:#16A34A;--green-light:#22C55E;--green-deep:#0E7C3A;
+  --green-glow:rgba(34,197,94,.22);
+  --green-dim:rgba(22,163,74,.08);--green-dim2:rgba(22,163,74,.16);
+  --amber:#F59E0B;--amber-dim:rgba(245,158,11,.1);
+  --red:#EF4444;--red-dim:rgba(239,68,68,.1);
+  --bg:#F6F7F2;          /* warm cream */
+  --bg2:#EFF1EA;
+  --surface:#FFFFFF;
+  --surface2:#F4F5EE;
+  --border:#E6E8DF;
+  --border2:#D2D5C8;
+  --text:#0B1220;--text2:#4B5563;--text3:#8A8F7E;
+  --sans:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --radius:10px;--radius-lg:14px;--radius-xl:22px;
+  --shadow-sm:0 1px 2px rgba(11,18,32,.04);
+  --shadow:0 2px 6px rgba(11,18,32,.05),0 1px 2px rgba(11,18,32,.04);
+  --shadow-md:0 12px 28px -10px rgba(11,18,32,.12),0 4px 10px -4px rgba(11,18,32,.06);
+  --shadow-lg:0 28px 50px -18px rgba(11,18,32,.18),0 10px 18px -8px rgba(11,18,32,.08);
+  --shadow-glow:0 30px 60px -28px rgba(22,163,74,.45);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";letter-spacing:-.005em;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(800px 500px at 8% -10%,rgba(34,197,94,.10),transparent 60%),
+  radial-gradient(700px 450px at 100% 0%,rgba(11,18,32,.06),transparent 60%);}
+
+/* ---------- NAV ---------- */
+.topnav{background:rgba(255,255,255,.78);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);padding:0 1.25rem;position:sticky;top:0;z-index:300;border-bottom:1px solid rgba(11,18,32,.06);}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--ink) 0%,#1f2a44 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 14px -6px rgba(11,18,32,.5),inset 0 1px 0 rgba(255,255,255,.08);}
+.nav-logo-icon::after{content:"";position:absolute;inset:0;border-radius:10px;background:radial-gradient(60% 60% at 30% 20%,rgba(34,197,94,.55),transparent 70%);opacity:.7;mix-blend-mode:screen;}
+.nav-logo-icon img{width:18px;height:18px;filter:brightness(0) invert(1);position:relative;z-index:1;}
+.nav-logo-text{font-family:var(--head);font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
+.nav-logo-text span{color:var(--green-deep);}
+.nav-steps{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--border);padding:5px;border-radius:999px;box-shadow:var(--shadow-sm);}
+.ns{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text3);letter-spacing:-.005em;position:relative;transition:.25s cubic-bezier(.4,0,.2,1);white-space:nowrap;border-radius:999px;cursor:default;}
+.ns.active{color:#fff;background:var(--ink);box-shadow:0 6px 16px -6px rgba(11,18,32,.5);}
+.ns.done{color:var(--green-deep);}
+.ns-num{width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:transparent;}
+.ns.active .ns-num{background:var(--green);border-color:var(--green);color:#fff;}
+.ns.done .ns-num{background:var(--green);border-color:var(--green);color:#fff;}
+.ns.done .ns-num-inner{display:none;}.ns.done .ns-num::before{content:'✓';}
+.ns-sep{width:8px;height:1px;background:transparent;}
+
+/* ---------- HERO ---------- */
+.hero{background:transparent;padding:64px 1.25rem 56px;position:relative;overflow:hidden;}
+.hero-inner{max-width:1180px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);color:var(--ink);padding:6px 12px 6px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px;box-shadow:var(--shadow-sm);}
+.hero-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-glow);animation:pulseDot 2.4s ease-in-out infinite;}
+.hero-eyebrow img{display:none;}
+.hero-title{font-family:var(--head);font-size:clamp(34px,5vw,56px);font-weight:700;color:var(--ink);line-height:1.02;margin-bottom:18px;letter-spacing:-.025em;max-width:680px;}
+.hero-title span{background:linear-gradient(120deg,var(--green-deep) 0%,var(--green) 50%,var(--green-light) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-weight:700;}
+.hero-sub{font-size:15px;color:var(--text2);max-width:540px;line-height:1.6;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;flex-shrink:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.1rem;box-shadow:var(--shadow-md);min-width:280px;position:relative;}
+.hero-stats::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(34,197,94,.35),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.hs{text-align:left;padding:.55rem .7rem;border-radius:12px;background:var(--bg2);}
+.hs-num{font-family:var(--head);font-size:26px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.02em;}
+.hs-label{font-size:10.5px;color:var(--text3);font-weight:600;margin-top:6px;text-transform:uppercase;letter-spacing:.06em;}
+
+/* ---------- APP ---------- */
+.app{max-width:1180px;margin:0 auto;padding:1rem 1.25rem 6rem;position:relative;z-index:1;}
+
+/* ---------- CARDS ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow);margin-bottom:1.1rem;overflow:hidden;position:relative;transition:box-shadow .3s ease,transform .3s ease;}
+.card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(22,163,74,.5),transparent);opacity:0;transition:opacity .3s ease;}
+.card:hover{box-shadow:var(--shadow-md);}
+.card:hover::before{opacity:1;}
+.card-head{padding:1.1rem 1.6rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--surface) 0%,#fafbf6 100%);display:flex;align-items:center;gap:.95rem;}
+.card-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#fff 0%,var(--bg2) 100%);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 0 1px 0 #fff,0 4px 10px -4px rgba(11,18,32,.08);position:relative;}
+.card-icon::after{content:"";position:absolute;inset:auto -2px -2px auto;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green-dim2);}
+.card-icon img{width:20px;height:20px;object-fit:contain;}
+.card-title{font-family:var(--head);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.015em;}
+.card-sub{font-size:12.5px;color:var(--text3);margin-top:2px;font-weight:500;}
+.card-body{padding:1.6rem;}
+.fl{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);margin-bottom:7px;}
+input[type=number],input[type=text],select{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:12px;font-family:var(--sans);font-size:14px;color:var(--text);background:var(--surface);transition:.2s;appearance:none;-webkit-appearance:none;font-weight:500;}
+input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--green-dim2);background:#fff;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394A3B8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.fhint{font-size:11px;color:var(--text3);margin-top:4px;}.fg{margin-bottom:1rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+@media(max-width:620px){.frow,.frow3{grid-template-columns:1fr}}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.6rem;}
+.ccheck{position:relative;}.ccheck input{position:absolute;opacity:0;width:0;height:0;}
+.ccheck label{display:flex;flex-direction:column;gap:6px;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:16px;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .25s ease,background .2s ease;background:var(--surface);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+.ccheck label::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,var(--green-dim) 0%,transparent 60%);opacity:0;transition:opacity .25s ease;pointer-events:none;}
+.ccheck label:hover{border-color:#cfd3c2;transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.ccheck label:hover::before{opacity:.7;}
+.ccheck input:checked+label{border-color:var(--green);background:#fff;box-shadow:0 0 0 1px var(--green),var(--shadow-md),0 18px 40px -22px var(--green-glow);}
+.ccheck input:checked+label::before{opacity:1;}
+.city-flag{font-size:26px;line-height:1;margin-bottom:2px;position:relative;z-index:1;}
+.city-name{font-family:var(--head);font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em;position:relative;z-index:1;}
+.city-prov{font-size:10.5px;color:var(--text3);font-weight:600;position:relative;z-index:1;text-transform:uppercase;letter-spacing:.04em;}
+.city-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--bg2);color:var(--text2);padding:3px 7px;border-radius:6px;margin-top:4px;position:relative;z-index:1;}
+.ccheck input:checked+label .city-tag{background:var(--green);color:#fff;}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.5rem;}
+.lcheck{position:relative;}.lcheck input{position:absolute;opacity:0;width:0;height:0;}
+.lcheck label{display:flex;align-items:center;gap:10px;padding:.7rem 1rem;border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:.2s;font-size:13px;font-weight:600;color:var(--text2);background:var(--surface);box-shadow:var(--shadow-sm);}
+.lcheck label:hover{border-color:#cfd3c2;background:#fff;}
+.lcheck label img{width:18px;height:18px;object-fit:contain;opacity:.55;}
+.lcheck input:checked+label{border-color:var(--green);background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--green),0 8px 20px -12px var(--green-glow);}
+.lcheck input:checked+label img{opacity:1;}
+.tgroup{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg2);padding:4px;gap:2px;}
+.tgroup input{display:none;}.tgroup label{padding:.5rem 1.2rem;font-size:13px;font-weight:600;cursor:pointer;border-right:none;color:var(--text2);transition:.2s;border-radius:999px;}
+.tgroup label:last-of-type{border-right:none;}.tgroup input:checked+label{background:var(--ink);color:#fff;box-shadow:0 4px 10px -4px rgba(11,18,32,.5);}
+.copts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem;}
+.copt{display:flex;align-items:center;gap:7px;padding:.55rem 1rem;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:.2s;background:var(--surface);}
+.copt:has(input:checked){border-color:var(--green);color:var(--green-deep);background:#fff;box-shadow:0 0 0 1px var(--green),0 6px 14px -8px var(--green-glow);}
+.copt input{width:13px;height:13px;accent-color:var(--green);}.copt img{width:15px;height:15px;object-fit:contain;}
+.btn{padding:.8rem 1.7rem;border-radius:12px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.18s;letter-spacing:-.005em;}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 20px -10px rgba(11,18,32,.6),inset 0 1px 0 rgba(255,255,255,.08);}
+.btn-primary:hover{background:#1f2a44;transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(11,18,32,.7),inset 0 1px 0 rgba(255,255,255,.1);}
+.btn-ghost{background:#fff;border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow-sm);}.btn-ghost:hover{border-color:var(--ink);background:var(--bg2);}
+.btn-row{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap;}
+.btn-cta{position:relative;width:100%;padding:1.15rem 2rem;background:linear-gradient(135deg,var(--green-deep) 0%,var(--green) 50%,var(--green-light) 100%);color:#fff;border:none;border-radius:16px;font-family:var(--head);font-size:17px;font-weight:700;cursor:pointer;transition:.25s;box-shadow:0 18px 40px -16px var(--green-glow),inset 0 1px 0 rgba(255,255,255,.25);letter-spacing:-.01em;overflow:hidden;}
+.btn-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s ease;}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 26px 50px -18px var(--green-glow),inset 0 1px 0 rgba(255,255,255,.3);}
+.btn-cta:hover::before{transform:translateX(100%);}
+.step{display:none;}.step.active{display:block;}
+.res-header{text-align:center;margin-bottom:2.5rem;padding:2rem 1.5rem 1rem;}
+.res-title{font-family:var(--head);font-size:clamp(28px,4.5vw,44px);font-weight:700;color:var(--ink);letter-spacing:-.025em;line-height:1.05;}
+.res-sub{font-size:14px;color:var(--text2);margin-top:.6rem;font-weight:500;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 4px var(--green-glow);}50%{box-shadow:0 0 0 8px rgba(34,197,94,.05);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@media(max-width:760px){.hero-inner{flex-direction:column;align-items:flex-start;gap:1.5rem;}.hero-stats{width:100%;}}
+@media(max-width:640px){.nav-steps{display:none;}}
+.vbanner{border-radius:18px;padding:1.5rem 1.7rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1.1rem;border:1px solid;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.vbanner::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;opacity:.18;filter:blur(20px);}
+.vbanner.green{border-color:#bbf7d0;background:linear-gradient(135deg,#fff 0%,#f0fdf4 100%);}
+.vbanner.green::after{background:var(--green);}
+.vbanner.gold{border-color:#fde68a;background:linear-gradient(135deg,#fff 0%,#fffbeb 100%);}
+.vbanner.gold::after{background:var(--amber);}
+.vbanner.red{border-color:#fecaca;background:linear-gradient(135deg,#fff 0%,#fff5f5 100%);}
+.vbanner.red::after{background:var(--red);}
+.vi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;box-shadow:0 8px 18px -8px rgba(11,18,32,.2);}
+.vbanner.green .vi{background:#dcfce7;}.vbanner.gold .vi{background:#fef3c7;}.vbanner.red .vi{background:#fee2e2;}
+.vi img{width:26px;height:26px;object-fit:contain;}
+.vlabel{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;}
+.vbanner.green .vlabel{color:var(--green-deep);}.vbanner.gold .vlabel{color:var(--amber);}.vbanner.red .vlabel{color:var(--red);}
+.vtext{font-family:var(--head);font-size:18px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.015em;position:relative;z-index:1;}
+.vsub{font-size:13px;color:var(--text2);margin-top:.45rem;line-height:1.65;position:relative;z-index:1;}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin-bottom:1.5rem;overflow-x:auto;}
+.tab-btn{padding:.75rem 1.1rem;font-size:13px;font-weight:600;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;white-space:nowrap;font-family:var(--sans);display:flex;align-items:center;gap:7px;letter-spacing:-.005em;}
+.tab-btn img{width:14px;height:14px;object-fit:contain;opacity:.45;transition:.2s;}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--green);}.tab-btn.active img{opacity:1;}
+.tab-btn:hover{color:var(--ink);}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1.5rem;box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px;}
+thead{background:var(--navy);}
+thead th{padding:.75rem 1rem;text-align:left;font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap;}
+.th-city{font-family:var(--head);font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:#fff;}
+.rec-th{color:var(--green-light)!important;}
+tbody tr{border-bottom:1px solid var(--border);transition:.15s;}tbody tr:last-child{border:none;}tbody tr:hover{background:var(--surface2);}
+tbody td{padding:.6rem 1rem;vertical-align:middle;}
+td:first-child{font-size:11px;font-weight:600;color:var(--text3);background:var(--surface2);white-space:nowrap;}
+.rec-td{background:rgba(39,174,96,.04)!important;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;}
+.bg{background:#dcfce7;color:#166534;}.by{background:#fef9c3;color:#854d0e;}.br{background:#fee2e2;color:#991b1b;}.bk{background:var(--surface2);color:var(--text2);}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.pcard{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;}
+.pcard:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}.pcard.rec{border-color:var(--green);box-shadow:0 0 0 1px var(--green),var(--shadow-md),0 22px 50px -22px var(--green-glow);}
+.pcard-top{padding:1.25rem 1.4rem;background:linear-gradient(135deg,var(--ink) 0%,#1f2a44 100%);position:relative;overflow:hidden;}
+.pcard-top::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 100% 0%,rgba(34,197,94,.18),transparent 60%);}
+.pc-recbadge{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;padding:4px 10px;border-radius:999px;margin-bottom:.55rem;position:relative;z-index:1;box-shadow:0 4px 10px -4px rgba(22,163,74,.6);}
+.pc-recbadge img{filter:brightness(0) invert(1);}
+.pc-city{font-family:var(--head);font-size:20px;font-weight:700;color:#fff;line-height:1.1;}
+.pc-prov{font-size:10px;color:rgba(255,255,255,.5);font-weight:500;margin-top:2px;}
+.pc-flag-bg{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:44px;opacity:.12;}
+.pc-body{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;}
+.pc-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.pk{color:var(--text3);display:flex;align-items:center;gap:4px;}.pk img{width:11px;height:11px;opacity:.5;}
+.pv{font-weight:600;color:var(--text);}
+.pc-bar-track{height:4px;background:var(--border);border-radius:2px;margin-top:3px;}
+.pc-bar{height:4px;border-radius:2px;transition:width .6s ease;}
+.pc-divider{height:1px;background:var(--border);margin:.15rem 0;}
+.pc-why{font-size:11px;color:var(--text2);line-height:1.6;padding:1rem 1.25rem;background:var(--surface2);border-top:1px solid var(--border);}
+.lpicks{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.4rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);}
+.lpicks-title{font-family:var(--head);font-size:15px;font-weight:600;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.lpicks-title img{width:18px;height:18px;}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem;}
+.lp-item{display:flex;align-items:flex-start;gap:10px;padding:.7rem .9rem;border-radius:var(--radius-lg);font-size:12px;border:1px solid var(--border);background:var(--bg);transition:.2s;}
+.lp-item:hover{border-color:var(--green);background:#f0fdf4;}
+.lp-ico{width:28px;height:28px;border-radius:var(--radius);background:var(--navy-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lp-ico img{width:15px;height:15px;}
+.lp-key{font-weight:600;color:var(--text3);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
+.lp-val{color:var(--navy);font-weight:700;font-size:13px;}
+.download-bar{background:linear-gradient(135deg,var(--ink) 0%,#1f2a44 100%);border-radius:18px;padding:1.25rem 1.6rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem;position:relative;overflow:hidden;box-shadow:var(--shadow-md);}
+.download-bar::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:var(--green);opacity:.15;filter:blur(30px);}
+.download-bar h3{font-family:var(--head);font-size:16px;font-weight:700;color:#fff;letter-spacing:-.01em;position:relative;z-index:1;}
+.download-bar p{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px;position:relative;z-index:1;}
+.download-btns{display:flex;gap:.5rem;flex-wrap:wrap;}
+.dl-btn{display:flex;align-items:center;gap:6px;padding:.4rem .85rem;border-radius:var(--radius);font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);cursor:pointer;transition:.2s;font-family:var(--sans);}
+.dl-btn:hover{background:rgba(255,255,255,.16);color:#fff;}.dl-btn img{width:12px;height:12px;filter:brightness(0) invert(1);opacity:.75;}
+.dl-btn-primary{background:var(--green);border-color:var(--green);color:#fff;}.dl-btn-primary:hover{background:var(--green-light);}
+.income-breakdown{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;box-shadow:var(--shadow);}
+.ib-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem;display:flex;align-items:center;gap:6px;}
+.ib-title img{width:14px;height:14px;}
+.ib-row{display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;font-size:12px;border-bottom:1px solid var(--border);}
+.ib-row:last-child{border:none;font-weight:700;font-size:13px;color:var(--green);}
+.ib-minus{color:var(--red);font-size:11px;font-weight:600;}.ib-plus{color:var(--green);font-size:11px;font-weight:600;}
+.what-if{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-top:1rem;}
+.wi-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem;}
+.wi-row{display:flex;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap;}
+.wi-btn{padding:.3rem .7rem;font-size:11px;font-weight:600;border:1.5px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text2);cursor:pointer;transition:.2s;font-family:var(--sans);}
+.wi-btn:hover,.wi-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.wi-result{font-size:13px;color:var(--text);margin-top:.5rem;line-height:1.6;font-weight:500;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+.city-tab-bar{display:flex;gap:.4rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.ctab{padding:.4rem .9rem;font-size:11px;font-weight:600;border:1.5px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text3);cursor:pointer;transition:.2s;font-family:var(--sans);}
+.ctab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.ctab-panel{display:none;}.ctab-panel.active{display:block;}
+.pbar-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem;font-size:12px;}
+.pbar-label{width:130px;color:var(--text2);text-align:right;flex-shrink:0;font-weight:500;}
+.pbar-track{flex:1;height:8px;background:var(--border);border-radius:4px;}
+.pbar-fill{height:8px;border-radius:4px;background:var(--green);transition:width .8s ease;}
+.pbar-val{width:80px;font-weight:600;color:var(--text);}
+.rvb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1rem;}
+.rvb-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;background:var(--surface);box-shadow:var(--shadow);}
+.rvb-city{font-family:var(--head);font-weight:700;font-size:13px;color:var(--navy);margin-bottom:.6rem;display:flex;align-items:center;gap:6px;}
+.rvb-city img{width:14px;height:14px;}
+.rvb-row{display:flex;justify-content:space-between;font-size:12px;padding:.3rem 0;border-bottom:1px solid var(--border);}
+.rvb-row:last-child{border:none;}.rk{color:var(--text3);}.rv{font-weight:600;color:var(--text);}
+.quality-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem;}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem 1rem;text-align:center;box-shadow:var(--shadow);}
+.qcard-icon{width:32px;height:32px;margin:0 auto .4rem;display:flex;align-items:center;justify-content:center;}
+.qcard-icon img{width:28px;height:28px;object-fit:contain;}
+.qcard-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem;}
+.qcard-val{font-size:13px;font-weight:700;color:var(--navy);}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1rem;}
+.job-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;background:var(--surface);box-shadow:var(--shadow);}
+.job-city{font-family:var(--head);font-weight:700;font-size:13px;color:var(--navy);margin-bottom:.6rem;display:flex;align-items:center;gap:6px;}
+.job-city img{width:14px;height:14px;}
+.salary-row{display:flex;justify-content:space-between;font-size:12px;padding:.3rem 0;border-bottom:1px solid var(--border);}
+.salary-row:last-child{border:none;}.sk{color:var(--text3);}.sv{font-weight:600;color:var(--text);}
+.visa-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;background:var(--surface);margin-bottom:.75rem;box-shadow:var(--shadow);}
+.visa-name{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:.3rem;}
+.visa-desc{font-size:12px;color:var(--text2);margin-bottom:.6rem;line-height:1.55;}
+.visa-tags{display:flex;gap:.4rem;flex-wrap:wrap;}
+.imm-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;background:var(--surface);margin-bottom:.75rem;box-shadow:var(--shadow);}
+.imm-city{font-family:var(--head);font-weight:700;font-size:12px;color:var(--navy);margin-bottom:.6rem;}
+.imm-row{display:flex;justify-content:space-between;font-size:12px;padding:.3rem 0;border-bottom:1px solid var(--border);}
+.imm-row:last-child{border:none;}.ik{color:var(--text3);}.iv{font-weight:600;text-align:right;max-width:200px;font-size:11px;}
+.timeline{position:relative;padding-left:1.5rem;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:1rem;padding-left:.75rem;}
+.tl-item::before{content:'';position:absolute;left:-1.35rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--surface);}
+.tl-month{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.2rem;}
+.tl-text{font-size:12px;color:var(--text2);line-height:1.55;}
+.splan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.25rem 1.5rem;box-shadow:var(--shadow);}
+.splan-title{font-family:var(--head);font-size:15px;font-weight:600;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.splan-title img{width:18px;height:18px;}
+.splan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.75rem;}
+.sp-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
+.sp-city{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:.5rem;}
+.sp-num{font-family:var(--head);font-size:22px;font-weight:700;}.sp-label{font-size:11px;color:var(--text3);margin-top:.1rem;}
+.checklist{display:flex;flex-direction:column;gap:.3rem;}
+.cl-item{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem .75rem;border-radius:var(--radius);font-size:12px;cursor:pointer;border:1px solid transparent;transition:.15s;color:var(--text2);}
+.cl-item:hover{background:var(--surface2);border-color:var(--border);}
+.cl-item input{margin-top:.15rem;accent-color:var(--green);flex-shrink:0;}
+.cl-item.checked{opacity:.5;text-decoration:line-through;color:var(--text3);}
+.cl-phase{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:1rem 0 .4rem;display:flex;align-items:center;gap:.5rem;}
+.cl-phase::after{content:'';flex:1;height:1px;background:var(--border);}
+.rep-footer{text-align:center;font-size:11px;color:var(--text3);border-top:1px solid var(--border);padding-top:1.5rem;margin-top:2rem;line-height:1.9;}
+.restart-btn{margin-top:1rem;display:inline-flex;align-items:center;gap:6px;padding:.5rem 1.25rem;border:1.5px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;font-family:var(--sans);background:var(--surface);color:var(--text2);transition:.2s;font-weight:600;}
+.restart-btn:hover{border-color:var(--navy);color:var(--navy);}
+.info-box{font-size:12px;color:var(--text2);line-height:1.7;padding:.9rem 1.1rem;background:var(--surface2);border-radius:var(--radius-lg);border:1px solid var(--border);display:flex;gap:8px;align-items:flex-start;margin-top:.75rem;}
+.info-box img{width:14px;height:14px;flex-shrink:0;margin-top:1px;}
+.warn-box{font-size:12px;color:#92400e;line-height:1.6;padding:.9rem 1.1rem;background:#fffbeb;border-radius:var(--radius-lg);border:1px solid #fde68a;display:flex;gap:8px;align-items:flex-start;margin-top:.75rem;}
+.warn-box img{width:14px;height:14px;flex-shrink:0;margin-top:1px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:fadeUp .32s ease both;}
+.d1{animation-delay:.06s;}.d2{animation-delay:.12s;}.d3{animation-delay:.18s;}
+::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.cur-note{font-size:11px;color:var(--text3);margin-top:4px;}
+.field-hint-warn{color:var(--amber)!important;}
+@media(max-width:640px){.hero-title{font-size:32px;}.hero-stats{display:grid;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon"><img src="https://cdn-icons-png.flaticon.com/512/5261/5261967.png" width="20" height="20" alt="" style="filter:brightness(0) invert(1)"></div>
+      <div class="nav-logo-text">Move to <span>Canada</span></div>
+    </a>
+    <div class="nav-steps">
+      <div class="ns active" id="ns1"><div class="ns-num"><span class="ns-num-inner">1</span></div>Profile</div>
+      <div class="ns-sep"></div>
+      <div class="ns" id="ns2"><div class="ns-num"><span class="ns-num-inner">2</span></div>Housing</div>
+      <div class="ns-sep"></div>
+      <div class="ns" id="ns3"><div class="ns-num"><span class="ns-num-inner">3</span></div>Finances</div>
+      <div class="ns-sep"></div>
+      <div class="ns" id="ns4"><div class="ns-num"><span class="ns-num-inner">4</span></div>Results</div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><img src="https://cdn-icons-png.flaticon.com/512/3687/3687419.png" width="12" height="12" alt="" style="filter:brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(80deg)"> Free Immigration &amp; Relocation Planner</div>
+      <h1 class="hero-title">Plan Your Move to <span>Canada</span><br>with Confidence</h1>
+      <p class="hero-sub">Compare 7 cities, calculate real taxes, find your immigration pathway, and know exactly how much you need — before you go.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num">7</div><div class="hs-label">Cities</div></div>
+      <div class="hs"><div class="hs-num">10</div><div class="hs-label">Tabs</div></div>
+      <div class="hs"><div class="hs-num">5</div><div class="hs-label">Visa paths</div></div>
+      <div class="hs"><div class="hs-num">36</div><div class="hs-label">Checklist</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<div class="step active" id="step1">
+  <div class="card au">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Which cities are you considering?</div><div class="card-sub">Select 2–5 cities to compare side by side</div></div>
+    </div>
+    <div class="card-body">
+      <div class="city-grid" id="cityGrid"></div>
+      <div class="fhint field-hint-warn" id="cityHint" style="margin-top:.6rem"></div>
+    </div>
+  </div>
+  <div class="card au d1">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Your household</div><div class="card-sub">Affects childcare costs and Canada Child Benefit</div></div>
+    </div>
+    <div class="card-body">
+      <div class="frow3">
+        <div class="fg"><label class="fl">Adults</label><input type="number" id="adults" value="1" min="1" max="8"></div>
+        <div class="fg"><label class="fl">Children (total)</label><input type="number" id="children" value="0" min="0" max="8"></div>
+        <div class="fg"><label class="fl">Children under 6</label><input type="number" id="childrenU6" value="0" min="0" max="8"></div>
+      </div>
+      <div class="fg"><label class="fl">Your profession</label>
+        <select id="profession">
+          <option value="">— optional: select for salary benchmarking —</option>
+          <option value="software_dev">Software Developer / Engineer</option>
+          <option value="nurse">Nurse / Healthcare Worker</option>
+          <option value="teacher">Teacher / Educator</option>
+          <option value="accountant">Accountant / Finance</option>
+          <option value="engineer">Engineer (non-software)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card au d2">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/2150/2150201.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Income &amp; currency</div><div class="card-sub">Converted to CAD for accurate tax calculations</div></div>
+    </div>
+    <div class="card-body">
+      <div class="frow">
+        <div class="fg"><label class="fl">Annual income</label><input type="number" id="income" placeholder="e.g. 85000" min="0" step="1000"><div class="fhint">Gross income before deductions</div></div>
+        <div class="fg"><label class="fl">Income currency</label><select id="currency"></select><div class="fhint cur-note" id="curNote"></div></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Second income (optional)</label><input type="number" id="income2" placeholder="Partner / spouse — leave blank if none" min="0" step="1000"></div>
+        <div class="fg"><label class="fl">Second income currency</label><select id="currency2"></select></div>
+      </div>
+    </div>
+  </div>
+  <div class="card au d3">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">What matters most to you?</div><div class="card-sub">Used to personalise your city recommendation</div></div>
+    </div>
+    <div class="card-body"><div class="lgrid" id="lifestyleGrid"></div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goStep(2)">Continue to Housing &rarr;</button></div>
+</div>
+
+<div class="step" id="step2">
+  <div class="card au">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/1076/1076928.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Housing preferences</div><div class="card-sub">Defaults to city averages — override per city if needed</div></div>
+    </div>
+    <div class="card-body">
+      <div class="fg"><label class="fl">Apartment size</label>
+        <div class="tgroup">
+          <input type="radio" name="bedsize" id="bed1" value="1" checked><label for="bed1">1-Bedroom</label>
+          <input type="radio" name="bedsize" id="bed2" value="2"><label for="bed2">2-Bedroom</label>
+        </div>
+      </div>
+      <div id="rentOverrides" style="margin-top:1rem"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="goStep(1)">&larr; Back</button>
+    <button class="btn btn-primary" onclick="goStep(3)">Continue to Finances &rarr;</button>
+  </div>
+</div>
+
+<div class="step" id="step3">
+  <div class="card au">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Savings &amp; moving budget</div><div class="card-sub">Calculates your readiness and monthly savings target per city</div></div>
+    </div>
+    <div class="card-body">
+      <div class="frow">
+        <div class="fg"><label class="fl">Current savings (CAD)</label><input type="number" id="savings" placeholder="e.g. 25000" min="0" step="500"><div class="fhint">Liquid, immediately accessible funds</div></div>
+        <div class="fg"><label class="fl">Estimated moving costs (CAD)</label><input type="number" id="movingCost" value="3000" min="0" step="500"><div class="fhint">Default $3,000 for a cross-country move</div></div>
+      </div>
+      <div class="fg"><label class="fl">Target months until move</label><input type="number" id="targetMonths" value="12" min="1" max="60" step="1"><div class="fhint">We calculate how much to save per month, per city</div></div>
+    </div>
+  </div>
+  <div class="card au d1">
+    <div class="card-head">
+      <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991112.png" width="18" height="18" alt=""></div>
+      <div><div class="card-title">Include in monthly budget</div></div>
+    </div>
+    <div class="card-body">
+      <div class="copts">
+        <label class="copt"><input type="checkbox" id="incDining" checked><img src="https://cdn-icons-png.flaticon.com/512/562/562678.png" width="14" height="14" alt=""> Dining out</label>
+        <label class="copt"><input type="checkbox" id="incGym"><img src="https://cdn-icons-png.flaticon.com/512/2647/2647900.png" width="14" height="14" alt=""> Gym membership</label>
+        <label class="copt"><input type="checkbox" id="incDental"><img src="https://cdn-icons-png.flaticon.com/512/3014/3014041.png" width="14" height="14" alt=""> Dental &amp; vision</label>
+        <label class="copt"><input type="checkbox" id="incChildcare"><img src="https://cdn-icons-png.flaticon.com/512/3082/3082047.png" width="14" height="14" alt=""> Childcare</label>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="goStep(2)">&larr; Back</button>
+    <button class="btn-cta" onclick="runCalculator()">Generate My Relocation Report &rarr;</button>
+  </div>
+</div>
+
+<div class="step" id="step4"></div>
+
+</div>
+
+<script>
+const FLATICONS={
+  chart:'https://cdn-icons-png.flaticon.com/512/1246/1246345.png',
+  tax:'https://cdn-icons-png.flaticon.com/512/2529/2529521.png',
+  house:'https://cdn-icons-png.flaticon.com/512/1076/1076928.png',
+  list:'https://cdn-icons-png.flaticon.com/512/2991/2991112.png',
+  globe:'https://cdn-icons-png.flaticon.com/512/3687/3687419.png',
+  job:'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+  travel:'https://cdn-icons-png.flaticon.com/512/201/201623.png',
+  save:'https://cdn-icons-png.flaticon.com/512/3652/3652191.png',
+  checklist:'https://cdn-icons-png.flaticon.com/512/3159/3159066.png',
+  download:'https://cdn-icons-png.flaticon.com/512/724/724933.png',
+  pdf:'https://cdn-icons-png.flaticon.com/512/337/337946.png',
+  csv:'https://cdn-icons-png.flaticon.com/512/8242/8242984.png',
+  json:'https://cdn-icons-png.flaticon.com/512/8297/8297434.png',
+  check:'https://cdn-icons-png.flaticon.com/512/845/845646.png',
+  warning:'https://cdn-icons-png.flaticon.com/512/564/564619.png',
+  info:'https://cdn-icons-png.flaticon.com/512/471/471662.png',
+  walk:'https://cdn-icons-png.flaticon.com/512/2645/2645897.png',
+  bus:'https://cdn-icons-png.flaticon.com/512/3448/3448339.png',
+  sun:'https://cdn-icons-png.flaticon.com/512/1163/1163624.png',
+  air:'https://cdn-icons-png.flaticon.com/512/4380/4380476.png',
+  shield:'https://cdn-icons-png.flaticon.com/512/3064/3064197.png',
+  tree:'https://cdn-icons-png.flaticon.com/512/490/490091.png',
+  wifi:'https://cdn-icons-png.flaticon.com/512/3178/3178156.png',
+  people:'https://cdn-icons-png.flaticon.com/512/1256/1256650.png',
+  money:'https://cdn-icons-png.flaticon.com/512/2150/2150201.png',
+  bank:'https://cdn-icons-png.flaticon.com/512/2830/2830284.png',
+  trophy:'https://cdn-icons-png.flaticon.com/512/2583/2583344.png',
+  target:'https://cdn-icons-png.flaticon.com/512/1029/1029183.png',
+  restart:'https://cdn-icons-png.flaticon.com/512/1209/1209949.png',
+  star:'https://cdn-icons-png.flaticon.com/512/1828/1828884.png',
+  person:'https://cdn-icons-png.flaticon.com/512/1077/1077063.png',
+  city:'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+  logo:'https://cdn-icons-png.flaticon.com/512/5261/5261967.png',
+  dining:'https://cdn-icons-png.flaticon.com/512/562/562678.png',
+  gym:'https://cdn-icons-png.flaticon.com/512/2647/2647900.png',
+  dental:'https://cdn-icons-png.flaticon.com/512/3014/3014041.png',
+  baby:'https://cdn-icons-png.flaticon.com/512/3082/3082047.png',
+};
+function fi(key,size){size=size||16;return '<img src="'+(FLATICONS[key]||'')+'" width="'+size+'" height="'+size+'" alt="" loading="lazy">';}
+const CITY_DATA = {
+  toronto: {
+    name:"Toronto", province:"ON", provFull:"Ontario", flag:"🏙",
+    housing:{
+      pressure:"Very High", pressureScore:5,
+      one_bed_avg:2150, one_bed_min:1800, one_bed_max:2500,
+      two_bed_avg:2750, two_bed_min:2300, two_bed_max:3200,
+      avg_condo_fee:650, avg_home_price:1050000,
+      property_transfer_tax_rate:0.02, strata_typical:600,
+    },
+    costs:{
+      food:550, utilities:160, transit:156, dining:260,
+      childcare_monthly:1350, childcare_label:"High",
+      internet:65, phone:55, gym:50,
+      dental_monthly:80, vision_monthly:15, private_health_gap:180,
+    },
+    taxes:{
+      level:"High",
+      provincial_brackets:[
+        {min:0,max:51446,rate:0.0505},{min:51446,max:102894,rate:0.0915},
+        {min:102894,max:150000,rate:0.1116},{min:150000,max:220000,rate:0.1216},
+        {min:220000,max:Infinity,rate:0.1316},
+      ],
+      hst:0.13, gst_hst_label:"HST 13%", health_card_wait_months:3,
+    },
+    lifestyle:{
+      climate:"Cold, snowy winters (avg −7°C Jan). Hot humid summers (+27°C). Snow Nov–Apr.",
+      climate_score:2,
+      transit:"Extensive — TTC subway, streetcars, buses. GO regional rail. Walkable downtown.",
+      transit_score:5, walkability:83,
+      jobs:"Finance, tech, media, consulting, healthcare, law, real estate.",
+      unemployment_rate:6.8,
+      top_employers:["Royal Bank","TD Bank","Rogers","Shopify","Ontario Government","Deloitte"],
+      avg_salary_by_role:{software_dev:105000,nurse:82000,teacher:92000,accountant:75000,engineer:95000},
+      newcomer:"Very High — 200+ languages, largest immigrant intake city. Many settlement services.",
+      newcomer_score:5, crime_index:43, air_quality_index:28, parks_per_capita:"Medium",
+      healthcare_wait:"Long — avg 24 months to find family doctor.", internet_speed_mbps:400,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"Ontario Immigrant Nominee Program (OINP)",
+      french_required:false,
+      credential_risk_professions:["doctor","lawyer","engineer","teacher"],
+      legal_fee_estimate:3500,
+    },
+    hints:["Finance & Tech Hub","Most diverse city","Unmatched career network"],
+    lifestyle_scores:{affordable:1,lowtax:1,warm:2,bigjobs:5,schools:3,safety:3,outdoors:2},
+    why:"Toronto offers unmatched career opportunities in finance and tech with a world-class cultural scene. The trade-off is Canada's highest cost of living. If your salary can absorb it, the city rewards ambition with diversity, career growth, and connections.",
+  },
+  vancouver: {
+    name:"Vancouver", province:"BC", provFull:"British Columbia", flag:"🌊",
+    housing:{
+      pressure:"Very High", pressureScore:5,
+      one_bed_avg:2400, one_bed_min:2000, one_bed_max:2800,
+      two_bed_avg:3150, two_bed_min:2700, two_bed_max:3600,
+      avg_condo_fee:550, avg_home_price:1150000,
+      property_transfer_tax_rate:0.02, strata_typical:550,
+    },
+    costs:{
+      food:520, utilities:130, transit:110, dining:280,
+      childcare_monthly:1200, childcare_label:"High",
+      internet:70, phone:60, gym:55,
+      dental_monthly:80, vision_monthly:15, private_health_gap:160,
+    },
+    taxes:{
+      level:"High",
+      provincial_brackets:[
+        {min:0,max:45654,rate:0.0506},{min:45654,max:91310,rate:0.077},
+        {min:91310,max:104835,rate:0.105},{min:104835,max:127299,rate:0.1229},
+        {min:127299,max:172602,rate:0.147},{min:172602,max:240716,rate:0.168},
+        {min:240716,max:Infinity,rate:0.205},
+      ],
+      hst:0.12, gst_hst_label:"GST+PST 12%", health_card_wait_months:0,
+    },
+    lifestyle:{
+      climate:"Mild, rainy winters (avg +4°C Jan). Dry warm summers (+22°C). Rarely snows.",
+      climate_score:5,
+      transit:"Good — SkyTrain, buses, SeaBus ferry. Cycling-friendly.",
+      transit_score:4, walkability:78,
+      jobs:"Tech, film/gaming, biotech, real estate, green energy, tourism.",
+      unemployment_rate:5.9,
+      top_employers:["Amazon","Microsoft","EA Games","Vancouver Coastal Health","BC Government","Hootsuite"],
+      avg_salary_by_role:{software_dev:115000,nurse:86000,teacher:88000,accountant:73000,engineer:98000},
+      newcomer:"Very High — major Pacific gateway, large Asian-Canadian communities.",
+      newcomer_score:5, crime_index:52, air_quality_index:22, parks_per_capita:"High",
+      healthcare_wait:"Moderate — some areas easier than Toronto.", internet_speed_mbps:350,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"BC Provincial Nominee Program (BC PNP)",
+      french_required:false,
+      credential_risk_professions:["doctor","lawyer","engineer"],
+      legal_fee_estimate:3500,
+    },
+    hints:["Best mild climate","Tech & film industry","Outdoor lifestyle capital"],
+    lifestyle_scores:{affordable:1,lowtax:1,warm:5,bigjobs:4,schools:3,safety:2,outdoors:5},
+    why:"Vancouver offers Canada's best year-round climate with mountains, ocean, and a booming tech/film sector. Be prepared for the steepest housing market nationally. Best for high earners who value lifestyle above all.",
+  },
+  calgary: {
+    name:"Calgary", province:"AB", provFull:"Alberta", flag:"🏔",
+    housing:{
+      pressure:"Medium", pressureScore:3,
+      one_bed_avg:1700, one_bed_min:1400, one_bed_max:2000,
+      two_bed_avg:2150, two_bed_min:1800, two_bed_max:2500,
+      avg_condo_fee:420, avg_home_price:560000,
+      property_transfer_tax_rate:0, strata_typical:380,
+    },
+    costs:{
+      food:480, utilities:200, transit:115, dining:200,
+      childcare_monthly:850, childcare_label:"Medium",
+      internet:60, phone:50, gym:45,
+      dental_monthly:75, vision_monthly:12, private_health_gap:140,
+    },
+    taxes:{
+      level:"Low",
+      provincial_brackets:[
+        {min:0,max:148269,rate:0.10},{min:148269,max:177922,rate:0.12},
+        {min:177922,max:237230,rate:0.13},{min:237230,max:355845,rate:0.14},
+        {min:355845,max:Infinity,rate:0.15},
+      ],
+      hst:0.05, gst_hst_label:"GST only 5%", health_card_wait_months:0,
+    },
+    lifestyle:{
+      climate:"Cold winters (avg −10°C Jan) with warm chinook winds. 330+ sunny days/year.",
+      climate_score:3,
+      transit:"Moderate — CTrain LRT + buses. Car strongly recommended.",
+      transit_score:3, walkability:55,
+      jobs:"Energy/oil & gas, engineering, finance, agribusiness, tech.",
+      unemployment_rate:7.2,
+      top_employers:["Suncor","TC Energy","Calgary Health Region","City of Calgary","Shaw","Enbridge"],
+      avg_salary_by_role:{software_dev:98000,nurse:88000,teacher:85000,accountant:78000,engineer:105000},
+      newcomer:"High — growing diverse population, strong Filipino and South Asian communities.",
+      newcomer_score:4, crime_index:48, air_quality_index:20, parks_per_capita:"High",
+      healthcare_wait:"Moderate — easier than eastern cities.", internet_speed_mbps:300,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"Alberta Advantage Immigration Program (AAIP)",
+      french_required:false,
+      credential_risk_professions:["doctor","engineer"],
+      legal_fee_estimate:3000,
+    },
+    hints:["Zero provincial tax","Energy sector jobs","Best value for high earners"],
+    lifestyle_scores:{affordable:4,lowtax:5,warm:3,bigjobs:3,schools:4,safety:4,outdoors:4},
+    why:"Calgary is Canada's best-kept secret for high earners. No provincial income tax means dramatically more take-home pay. Housing is far more affordable. Perfect for families seeking space, savings, and sunny days.",
+  },
+  edmonton: {
+    name:"Edmonton", province:"AB", provFull:"Alberta", flag:"🌾",
+    housing:{
+      pressure:"Low–Medium", pressureScore:2,
+      one_bed_avg:1350, one_bed_min:1100, one_bed_max:1600,
+      two_bed_avg:1700, two_bed_min:1400, two_bed_max:2000,
+      avg_condo_fee:380, avg_home_price:420000,
+      property_transfer_tax_rate:0, strata_typical:340,
+    },
+    costs:{
+      food:460, utilities:190, transit:100, dining:170,
+      childcare_monthly:750, childcare_label:"Medium",
+      internet:58, phone:48, gym:40,
+      dental_monthly:72, vision_monthly:12, private_health_gap:140,
+    },
+    taxes:{
+      level:"Low",
+      provincial_brackets:[
+        {min:0,max:148269,rate:0.10},{min:148269,max:177922,rate:0.12},
+        {min:177922,max:237230,rate:0.13},{min:237230,max:355845,rate:0.14},
+        {min:355845,max:Infinity,rate:0.15},
+      ],
+      hst:0.05, gst_hst_label:"GST only 5%", health_card_wait_months:0,
+    },
+    lifestyle:{
+      climate:"Harsh winters (avg −14°C Jan). Short intense summers (+23°C). Very sunny.",
+      climate_score:1,
+      transit:"Limited — LRT covers core only. Car essential.",
+      transit_score:2, walkability:48,
+      jobs:"Government, healthcare, education, oil & gas, agriculture, retail.",
+      unemployment_rate:7.8,
+      top_employers:["Alberta Health Services","University of Alberta","City of Edmonton","Government of Alberta","PCL Construction"],
+      avg_salary_by_role:{software_dev:90000,nurse:87000,teacher:84000,accountant:72000,engineer:100000},
+      newcomer:"High — large Ukrainian, Filipino and South Asian communities.",
+      newcomer_score:4, crime_index:62, air_quality_index:18, parks_per_capita:"Very High",
+      healthcare_wait:"Short — one of the easier cities for finding a family doctor.", internet_speed_mbps:280,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"Alberta Advantage Immigration Program (AAIP)",
+      french_required:false,
+      credential_risk_professions:["doctor","engineer","teacher"],
+      legal_fee_estimate:2800,
+    },
+    hints:["Most affordable major city","Lowest rent in Canada","Government & healthcare jobs"],
+    lifestyle_scores:{affordable:5,lowtax:5,warm:1,bigjobs:2,schools:4,safety:2,outdoors:3},
+    why:"Edmonton is Canada's most affordable major city. Zero provincial tax plus the lowest rents gives you dramatically more disposable income. The winters are genuinely harsh — but nowhere else comes close financially.",
+  },
+  ottawa: {
+    name:"Ottawa", province:"ON", provFull:"Ontario", flag:"🏛",
+    housing:{
+      pressure:"Medium", pressureScore:3,
+      one_bed_avg:1900, one_bed_min:1600, one_bed_max:2200,
+      two_bed_avg:2400, two_bed_min:2000, two_bed_max:2800,
+      avg_condo_fee:480, avg_home_price:680000,
+      property_transfer_tax_rate:0.015, strata_typical:450,
+    },
+    costs:{
+      food:490, utilities:155, transit:128, dining:210,
+      childcare_monthly:900, childcare_label:"Medium",
+      internet:62, phone:52, gym:48,
+      dental_monthly:78, vision_monthly:14, private_health_gap:170,
+    },
+    taxes:{
+      level:"High",
+      provincial_brackets:[
+        {min:0,max:51446,rate:0.0505},{min:51446,max:102894,rate:0.0915},
+        {min:102894,max:150000,rate:0.1116},{min:150000,max:220000,rate:0.1216},
+        {min:220000,max:Infinity,rate:0.1316},
+      ],
+      hst:0.13, gst_hst_label:"HST 13%", health_card_wait_months:3,
+    },
+    lifestyle:{
+      climate:"Very cold winters (avg −11°C Jan), high snowfall. Beautiful fall. Pleasant summers.",
+      climate_score:2,
+      transit:"Good — OC Transpo buses + O-Train LRT. Bikeable summers.",
+      transit_score:4, walkability:62,
+      jobs:"Federal government, defence/security, tech, academia, healthcare.",
+      unemployment_rate:5.4,
+      top_employers:["Government of Canada","Shopify","Nokia","University of Ottawa","Carleton University","CHEO"],
+      avg_salary_by_role:{software_dev:102000,nurse:83000,teacher:90000,accountant:74000,engineer:93000},
+      newcomer:"High — bilingual city, many federal immigrant services, welcoming communities.",
+      newcomer_score:4, crime_index:38, air_quality_index:24, parks_per_capita:"High",
+      healthcare_wait:"Moderate — better than Toronto but some waits.", internet_speed_mbps:380,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"Ontario Immigrant Nominee Program (OINP)",
+      french_required:false,
+      credential_risk_professions:["doctor","lawyer","engineer","teacher"],
+      legal_fee_estimate:3200,
+    },
+    hints:["Best for government careers","Safest on this list","Family-friendly & bilingual"],
+    lifestyle_scores:{affordable:3,lowtax:2,warm:2,bigjobs:3,schools:5,safety:5,outdoors:3},
+    why:"Ottawa suits those drawn to stability — federal government careers, excellent schools, Canada's safest major city. Housing is 20–30% cheaper than Toronto. Bilingualism is a career asset here.",
+  },
+  montreal: {
+    name:"Montréal", province:"QC", provFull:"Quebec", flag:"⚜️",
+    housing:{
+      pressure:"Medium–Low", pressureScore:2,
+      one_bed_avg:1450, one_bed_min:1100, one_bed_max:1800,
+      two_bed_avg:1900, two_bed_min:1500, two_bed_max:2300,
+      avg_condo_fee:350, avg_home_price:520000,
+      property_transfer_tax_rate:0.015, strata_typical:320,
+    },
+    costs:{
+      food:450, utilities:120, transit:97, dining:220,
+      childcare_monthly:200, childcare_label:"Very Low (subsidised $10/day)",
+      internet:55, phone:45, gym:40,
+      dental_monthly:75, vision_monthly:13, private_health_gap:0,
+    },
+    taxes:{
+      level:"Very High",
+      provincial_brackets:[
+        {min:0,max:51780,rate:0.14},{min:51780,max:103545,rate:0.19},
+        {min:103545,max:126000,rate:0.24},{min:126000,max:Infinity,rate:0.2575},
+      ],
+      hst:0.14975, gst_hst_label:"GST+QST 14.975%", health_card_wait_months:0,
+    },
+    lifestyle:{
+      climate:"Cold snowy winters (avg −12°C Jan). Hot humid summers (+26°C). Vibrant in all seasons.",
+      climate_score:2,
+      transit:"Excellent — Métro subway (4 lines), buses, REM commuter rail, BIXI bike-share.",
+      transit_score:5, walkability:72,
+      jobs:"Aerospace, AI/ML research, pharma, video game dev, fintech, arts, tourism.",
+      unemployment_rate:5.6,
+      top_employers:["Bombardier","Ubisoft","CGI Group","Air Canada","McGill University","Mila AI"],
+      avg_salary_by_role:{software_dev:95000,nurse:76000,teacher:78000,accountant:68000,engineer:88000},
+      newcomer:"High — large immigrant population; French proficiency strongly preferred.",
+      newcomer_score:3, crime_index:44, air_quality_index:26, parks_per_capita:"Medium",
+      healthcare_wait:"Moderate — RAMQ coverage immediate, finding family doctor takes time.", internet_speed_mbps:320,
+    },
+    immigration:{
+      express_entry_score_advantage:false,
+      provincial_nominee:"Quebec Skilled Worker Program (QSWP) — separate from federal stream",
+      french_required:true,
+      credential_risk_professions:["doctor","lawyer","engineer","teacher","nurse"],
+      legal_fee_estimate:4000,
+    },
+    hints:["Subsidised childcare ($10/day)","AI & gaming hub","Lowest rents of major cities"],
+    lifestyle_scores:{affordable:4,lowtax:1,warm:2,bigjobs:3,schools:4,safety:3,outdoors:2},
+    why:"Montréal is a cultural powerhouse with affordable rents and the best subsidised childcare in North America ($10/day). Quebec's high taxes are the catch — but for families, childcare savings can more than offset it. French is essential.",
+  },
+  halifax: {
+    name:"Halifax", province:"NS", provFull:"Nova Scotia", flag:"⚓",
+    housing:{
+      pressure:"Low–Medium", pressureScore:2,
+      one_bed_avg:1600, one_bed_min:1300, one_bed_max:1900,
+      two_bed_avg:2050, two_bed_min:1700, two_bed_max:2400,
+      avg_condo_fee:400, avg_home_price:480000,
+      property_transfer_tax_rate:0.015, strata_typical:360,
+    },
+    costs:{
+      food:440, utilities:175, transit:82, dining:180,
+      childcare_monthly:700, childcare_label:"Medium",
+      internet:58, phone:48, gym:38,
+      dental_monthly:72, vision_monthly:12, private_health_gap:150,
+    },
+    taxes:{
+      level:"Medium–High",
+      provincial_brackets:[
+        {min:0,max:29590,rate:0.0879},{min:29590,max:59180,rate:0.1495},
+        {min:59180,max:93000,rate:0.1667},{min:93000,max:150000,rate:0.175},
+        {min:150000,max:Infinity,rate:0.21},
+      ],
+      hst:0.15, gst_hst_label:"HST 15%", health_card_wait_months:3,
+    },
+    lifestyle:{
+      climate:"Mild maritime winters (avg −5°C Jan). Some snow. Foggy springs. Pleasant summers.",
+      climate_score:3,
+      transit:"Limited — Metro Transit buses only. Car highly recommended.",
+      transit_score:2, walkability:52,
+      jobs:"Ocean tech, government/defence, healthcare, academia, seafood industry, tourism.",
+      unemployment_rate:6.1,
+      top_employers:["Nova Scotia Health","Dalhousie University","Government of NS","DND/Military","Irving Shipbuilding","CGI"],
+      avg_salary_by_role:{software_dev:88000,nurse:79000,teacher:76000,accountant:66000,engineer:85000},
+      newcomer:"Very High — Atlantic Immigration Program actively recruits newcomers. Very welcoming.",
+      newcomer_score:5, crime_index:40, air_quality_index:16, parks_per_capita:"Very High",
+      healthcare_wait:"Moderate — improving with Atlantic immigration growth.", internet_speed_mbps:250,
+    },
+    immigration:{
+      express_entry_score_advantage:true,
+      provincial_nominee:"Nova Scotia Nominee Program (NSNP) + Atlantic Immigration Program",
+      french_required:false,
+      credential_risk_professions:["doctor","nurse","engineer"],
+      legal_fee_estimate:2500,
+    },
+    hints:["Atlantic Immigration priority","Ocean & coastal lifestyle","Best newcomer welcome"],
+    lifestyle_scores:{affordable:4,lowtax:2,warm:3,bigjobs:2,schools:4,safety:4,outdoors:5},
+    why:"Halifax is the hidden gem — real city amenities, ocean access, a booming tech sector, dramatically lower costs. The Atlantic Immigration Program is one of Canada's most accessible pathways. Trade-off: smaller job market and salaries lag Toronto/Vancouver.",
+  },
+};
+
+const FEDERAL_BRACKETS=[
+  {min:0,max:55867,rate:0.15},{min:55867,max:111733,rate:0.205},
+  {min:111733,max:154906,rate:0.26},{min:154906,max:220000,rate:0.29},
+  {min:220000,max:Infinity,rate:0.33},
+];
+const FEDERAL_BPA=15705;
+const CPP={rate:0.0595,min:3500,max:68500};
+const EI={rate:0.0166,max:63200};
+const CCB_PER_CHILD_UNDER6=7437;
+const CCB_PER_CHILD_6TO17=6275;
+const CCB_CLAWBACK_RATE1=0.071;
+const CCB_CLAWBACK_RATE2=0.232;
+const CURRENCY_RATES={CAD:1,USD:0.74,GBP:0.59,EUR:0.68,INR:62.5,AUD:1.11,MXN:12.6,NZD:1.22,JPY:109,SGD:1.0};
+const CURRENCIES={
+  CAD:"🇨🇦 Canadian Dollar (CAD)",USD:"🇺🇸 US Dollar (USD)",GBP:"🇬🇧 British Pound (GBP)",
+  EUR:"🇪🇺 Euro (EUR)",AUD:"🇦🇺 Australian Dollar (AUD)",NZD:"🇳🇿 New Zealand Dollar (NZD)",
+  SGD:"🇸🇬 Singapore Dollar (SGD)",INR:"🇮🇳 Indian Rupee (INR)",JPY:"🇯🇵 Japanese Yen (JPY)",MXN:"🇲🇽 Mexican Peso (MXN)",
+};
+function calcBracketTax(income,brackets){
+  let tax=0;
+  for(const b of brackets){
+    if(income<=b.min)break;
+    tax+=(Math.min(income,b.max)-b.min)*b.rate;
+  }
+  return tax;
+}
+function calcCPP(income){return Math.min(Math.max(income-CPP.min,0),CPP.max-CPP.min)*CPP.rate;}
+function calcEI(income){return Math.min(income,EI.max)*EI.rate;}
+function calcFederalTax(income){return calcBracketTax(Math.max(0,income-FEDERAL_BPA),FEDERAL_BRACKETS);}
+function calcProvincialTax(income,cityKey){return calcBracketTax(income,CITY_DATA[cityKey].taxes.provincial_brackets);}
+
+function calcNetIncome(gross,cityKey){
+  const fedTax=calcFederalTax(gross),provTax=calcProvincialTax(gross,cityKey);
+  const cpp=calcCPP(gross),ei=calcEI(gross);
+  const total=fedTax+provTax+cpp+ei;
+  return{grossAnnual:gross,fedTax,provTax,cpp,ei,totalDeductions:total,netAnnual:gross-total,netMonthly:(gross-total)/12,effectiveRate:gross>0?total/gross:0};
+}
+
+function calcCCB(numChildren,childrenUnder6,income){
+  if(numChildren===0)return 0;
+  const u6=Math.min(childrenUnder6,numChildren),o6=numChildren-u6;
+  let annual=(u6*CCB_PER_CHILD_UNDER6)+(o6*CCB_PER_CHILD_6TO17);
+  if(income>34863){annual-=Math.min(income-34863,75537-34863)*CCB_CLAWBACK_RATE1*numChildren;}
+  if(income>75537&&numChildren>=2){annual-=(income-75537)*CCB_CLAWBACK_RATE2;}
+  return Math.max(0,annual);
+}
+
+function calcMonthlyCosts(cityKey,rent,opts){
+  const c=CITY_DATA[cityKey].costs;
+  let total=rent+c.food+c.utilities+c.transit+c.internet+c.phone;
+  const dining=opts.dining?c.dining:0;
+  const gym=opts.gym?c.gym:0;
+  const dental=opts.dental?(c.dental_monthly+c.vision_monthly):0;
+  const childcare=(opts.childcare&&opts.children>0)?c.childcare_monthly*Math.min(opts.children,2):0;
+  total+=dining+gym+dental+childcare;
+  return{rent,food:c.food,utilities:c.utilities,transit:c.transit,internet:c.internet,phone:c.phone,dining,gym,dental,childcare,total};
+}
+
+function calcReadiness(savings,moveInCash,totalNeeded){
+  if(savings>=totalNeeded)return{label:"Strong fit",cls:"green",score:3};
+  if(savings>=moveInCash)return{label:"Possible, tight",cls:"gold",score:2};
+  return{label:"Not yet ready",cls:"red",score:1};
+}
+function calcSavingsRunway(savings,monthlyCost){return monthlyCost>0?(savings/monthlyCost).toFixed(1):"∞";}
+function calcMonthlySavingsPlan(shortfall,months){return shortfall>0?Math.ceil(shortfall/months):0;}
+
+function calcRentVsBuy(cityKey,netMonthly,rent){
+  const c=CITY_DATA[cityKey].housing;
+  const price=c.avg_home_price,downPmt=price*0.20,loan=price-downPmt;
+  const mr=0.065/12,n=300;
+  const mortgage=loan*(mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1);
+  const totalBuy=mortgage+c.strata_typical+(price*0.01/12);
+  return{avgHomePrice:price,downPayment20:downPmt,monthlyMortgage:Math.round(mortgage),condoFee:c.strata_typical,totalBuyCost:Math.round(totalBuy),rentSaving:Math.round(totalBuy-rent),mortgageAsIncPct:netMonthly>0?(totalBuy/netMonthly*100):0};
+}
+
+function calcLifestyleScore(cityKey,priority){return CITY_DATA[cityKey].lifestyle_scores[priority]||1;}
+
+function calculatePerCity(cityKey,opts){
+  const{income,savings,rentOverride,movingCost,children,childrenUnder6,incDining,incGym,incDental,incChildcare}=opts;
+  const c=CITY_DATA[cityKey];
+  const bedKey=opts.bedSize==="2"?"two_bed_avg":"one_bed_avg";
+  const rent=rentOverride||c.housing[bedKey];
+  const taxResult=calcNetIncome(income,cityKey);
+  const ccb=calcCCB(children,childrenUnder6,income);
+  const netMonthly=taxResult.netMonthly+ccb/12;
+  const costs=calcMonthlyCosts(cityKey,rent,{dining:incDining,gym:incGym,dental:incDental,childcare:incChildcare,children});
+  const waitMonths=c.taxes.health_card_wait_months;
+  const healthGapTotal=waitMonths*c.costs.private_health_gap;
+  const moveInCash=rent+rent+200+movingCost+healthGapTotal;
+  const buffer3mo=3*costs.total;
+  const totalNeeded=moveInCash+buffer3mo;
+  const readiness=calcReadiness(savings,moveInCash,totalNeeded);
+  const runway=calcSavingsRunway(savings,costs.total);
+  const shortfall=Math.max(0,totalNeeded-savings);
+  const rentVsBuy=calcRentVsBuy(cityKey,netMonthly,rent);
+  const housingPct=netMonthly>0?(rent/netMonthly*100):999;
+  const totalCostPct=netMonthly>0?(costs.total/netMonthly*100):999;
+  return{cityKey,taxResult,ccb,netMonthly,costs,moveInCash,buffer3mo,totalNeeded,shortfall,readiness,runway,housingPct,totalCostPct,rentVsBuy,healthGapTotal,waitMonths,lifestyleScore:calcLifestyleScore(cityKey,opts.lifestyle||'affordable')};
+}
+
+let selectedCities=[],selectedLifestyle='affordable',allResults={},globalOpts={};
+
+function boot(){
+  const cg=document.getElementById('cityGrid');
+  Object.entries(CITY_DATA).forEach(([key,c])=>{
+    const d=document.createElement('div');d.className='ccheck';
+    d.innerHTML=`<input type="checkbox" id="city_${key}" value="${key}" onchange="toggleCity('${key}')">
+      <label for="city_${key}">
+        <div class="city-flag">${c.flag}</div>
+        <div class="city-name">${c.name}</div>
+        <div class="city-prov">${c.provFull}</div>
+        <div class="city-tag">${c.hints[0]}</div>
+      </label>`;
+    cg.appendChild(d);
+  });
+
+  const liOpts=[
+    {v:'affordable',k:'money',l:'Affordable living'},
+    {v:'lowtax',k:'tax',l:'Low taxes'},
+    {v:'warm',k:'sun',l:'Milder climate'},
+    {v:'bigjobs',k:'job',l:'Big city jobs'},
+    {v:'schools',k:'shield',l:'Safety & schools'},
+    {v:'safety',k:'shield',l:'Low crime'},
+    {v:'outdoors',k:'tree',l:'Outdoor lifestyle'},
+  ];
+  const lg=document.getElementById('lifestyleGrid');
+  liOpts.forEach(o=>{
+    const d=document.createElement('div');d.className='lcheck';
+    d.innerHTML=`<input type="radio" name="lifestyle" id="life_${o.v}" value="${o.v}" ${o.v==='affordable'?'checked':''} onchange="selectedLifestyle='${o.v}'">
+      <label for="life_${o.v}">${fi(o.k,18)}${o.l}</label>`;
+    lg.appendChild(d);
+  });
+
+  ['currency','currency2'].forEach(id=>{
+    const sel=document.getElementById(id);
+    Object.entries(CURRENCIES).forEach(([code,label])=>{
+      const opt=document.createElement('option');opt.value=code;opt.textContent=label;
+      if(code==='CAD')opt.selected=true;sel.appendChild(opt);
+    });
+  });
+  document.getElementById('currency').addEventListener('change',updateCurNote);
+  document.getElementById('income').addEventListener('input',updateCurNote);
+  document.addEventListener('change',e=>{if(e.target.name==='bedsize')buildRentOverrides();});
+}
+
+function updateCurNote(){
+  const cur=document.getElementById('currency').value;
+  const inc=parseFloat(document.getElementById('income').value)||0;
+  if(cur!=='CAD'&&inc>0){document.getElementById('curNote').textContent='≈ '+fmt(inc/(CURRENCY_RATES[cur]||1))+' CAD';}
+  else{document.getElementById('curNote').textContent='';}
+}
+
+function toggleCity(key){
+  if(selectedCities.includes(key)){selectedCities=selectedCities.filter(c=>c!==key);}
+  else{
+    if(selectedCities.length>=5){document.getElementById('city_'+key).checked=false;document.getElementById('cityHint').textContent='Maximum 5 cities selected.';return;}
+    selectedCities.push(key);
+  }
+  const h=document.getElementById('cityHint');
+  h.textContent=selectedCities.length<2?`Please select ${2-selectedCities.length} more city.`:'';
+}
+
+function buildRentOverrides(){
+  const bed=document.querySelector('input[name="bedsize"]:checked').value;
+  const section=document.getElementById('rentOverrides');
+  if(!selectedCities.length){section.innerHTML='<p style="color:var(--text3);font-size:13px">Select cities in Step 1 first.</p>';return;}
+  let html='<div class="frow" style="flex-wrap:wrap">';
+  selectedCities.forEach(key=>{
+    const c=CITY_DATA[key];const avg=bed==='2'?c.housing.two_bed_avg:c.housing.one_bed_avg;
+    const rng=bed==='2'?`$${c.housing.two_bed_min.toLocaleString()}–$${c.housing.two_bed_max.toLocaleString()}`:`$${c.housing.one_bed_min.toLocaleString()}–$${c.housing.one_bed_max.toLocaleString()}`;
+    html+=`<div class="fg"><label class="fl">${c.flag} ${c.name}</label><input type="number" id="rent_${key}" value="${avg}" min="0" step="50"><div class="fhint">Typical: ${rng} CAD/mo</div></div>`;
+  });
+  html+='</div>';section.innerHTML=html;
+}
+
+function getGlobalOpts(){
+  const r1=CURRENCY_RATES[document.getElementById('currency').value]||1;
+  const r2=CURRENCY_RATES[document.getElementById('currency2').value]||1;
+  return{
+    income:(parseFloat(document.getElementById('income').value)||0)/r1+(parseFloat(document.getElementById('income2').value)||0)/r2,
+    savings:parseFloat(document.getElementById('savings').value)||0,
+    movingCost:parseFloat(document.getElementById('movingCost').value)||3000,
+    targetMonths:parseInt(document.getElementById('targetMonths').value)||12,
+    children:parseInt(document.getElementById('children').value)||0,
+    childrenUnder6:parseInt(document.getElementById('childrenU6').value)||0,
+    adults:parseInt(document.getElementById('adults').value)||1,
+    bedSize:document.querySelector('input[name="bedsize"]:checked').value,
+    incDining:document.getElementById('incDining').checked,
+    incGym:document.getElementById('incGym').checked,
+    incDental:document.getElementById('incDental').checked,
+    incChildcare:document.getElementById('incChildcare').checked,
+    profession:document.getElementById('profession').value,
+    lifestyle:selectedLifestyle,
+    currency:document.getElementById('currency').value,
+  };
+}
+
+function runCalculator(){
+  if(selectedCities.length<2){alert('Please select at least 2 cities.');return;}
+  const opts=getGlobalOpts();if(!opts.income){alert('Please enter your annual income.');return;}
+  globalOpts=opts;allResults={};
+  selectedCities.forEach(key=>{
+    const rentEl=document.getElementById('rent_'+key);
+    allResults[key]=calculatePerCity(key,{...opts,rentOverride:rentEl?(parseFloat(rentEl.value)||null):null});
+  });
+  renderResults();goStep(4);
+}
+
+function fmt(n,cur){
+  cur=cur||'CAD';
+  const syms={CAD:'CA$',USD:'US$',GBP:'£',EUR:'€',INR:'₹',AUD:'A$',NZD:'NZ$',SGD:'S$',JPY:'¥',MXN:'MX$'};
+  return(syms[cur]||cur)+Math.round(n*(CURRENCY_RATES[cur]||1)).toLocaleString();
+}
+function fmtPct(n){return Math.round(n)+'%';}
+function barClr(p){return p<=30?'var(--green)':p<=45?'var(--amber)':'var(--red)';}
+function rdCls(r){return r.readiness.cls==='green'?'bg':r.readiness.cls==='gold'?'by':'br';}
+function taxCls(l){return l==='Low'?'bg':l.includes('High')?'br':'by';}
+
+function renderResults(){
+  const opts=globalOpts,keys=selectedCities,cur=opts.currency;
+  const sorted=[...keys].sort((a,b)=>{
+    const order={green:0,gold:1,red:2};
+    if(order[allResults[a].readiness.cls]!==order[allResults[b].readiness.cls])
+      return order[allResults[a].readiness.cls]-order[allResults[b].readiness.cls];
+    return allResults[a].totalCostPct-allResults[b].totalCostPct;
+  });
+  const recKey=sorted[0];
+  const bestBudget=[...keys].sort((a,b)=>allResults[a].totalCostPct-allResults[b].totalCostPct)[0];
+  const bestLife=[...keys].sort((a,b)=>allResults[b].lifestyleScore-allResults[a].lifestyleScore)[0];
+  const bestTax=[...keys].sort((a,b)=>allResults[a].taxResult.effectiveRate-allResults[b].taxResult.effectiveRate)[0];
+  const bestSafe=[...keys].sort((a,b)=>CITY_DATA[a].lifestyle.crime_index-CITY_DATA[b].lifestyle.crime_index)[0];
+  const recR=allResults[recKey];
+  const recCls=recR.readiness.cls==='green'?'green':recR.readiness.cls==='gold'?'gold':'red';
+  document.getElementById('step4').innerHTML=
+    renderResHeader(opts)+renderDlBar()+renderVerdict(recKey,recR,recCls)+
+    renderPicks(recKey,bestBudget,bestLife,bestTax,bestSafe)+
+    renderMainCard(keys,recKey,cur,opts)+renderFooter();
+}
+
+function renderResHeader(opts){
+  return '<div class="res-header au"><div class="res-title">Your Canada Relocation Report</div><div class="res-sub">'+fmt(opts.income)+' annual income &middot; '+selectedCities.length+' cities compared &middot; '+new Date().toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})+'</div></div>';
+}
+function renderDlBar(){
+  return '<div class="download-bar au"><div><h3>'+fi('check',15)+' Your report is ready</h3><p>Download in your preferred format</p></div><div class="download-btns"><button class="dl-btn" onclick="downloadCSV()">'+fi('csv',12)+' CSV</button><button class="dl-btn" onclick="downloadJSON()">'+fi('json',12)+' JSON</button><button class="dl-btn" onclick="window.print()">'+fi('pdf',12)+' Print/PDF</button><button class="dl-btn dl-btn-primary" onclick="downloadHTML()">'+fi('download',12)+' Full Report</button></div></div>';
+}
+function renderVerdict(key,r,cls){
+  const c=CITY_DATA[key];
+  const icons={green:'check',gold:'warning',red:'warning'};
+  const labels={green:'Strong Fit — financially ready to move',gold:'Possible — budget carefully before committing',red:'Not yet ready — build your savings first'};
+  return '<div class="vbanner '+cls+' au"><div class="vi">'+fi(icons[cls],26)+'</div><div><div class="vlabel">Top recommended city &middot; '+labels[cls]+'</div><div class="vtext">'+c.name+', '+c.provFull+' is your best match.</div><div class="vsub">Net monthly: '+fmt(r.netMonthly)+' &middot; Total costs: '+fmt(r.costs.total)+'/mo &middot; Housing: '+fmtPct(r.housingPct)+' of net &middot; Runway: '+r.runway+' months savings</div></div></div>';
+}
+function renderPicks(rec,budget,life,tax,safe){
+  const ll={affordable:'Affordable living',lowtax:'Low taxes',warm:'Milder climate',bigjobs:'Big city jobs',schools:'Schools & stability',safety:'Low crime',outdoors:'Outdoor lifestyle'};
+  const items=[
+    {k:'trophy',lbl:'Top overall pick',v:CITY_DATA[rec].name},
+    {k:'money',lbl:'Most affordable',v:CITY_DATA[budget].name},
+    {k:'star',lbl:'Best for "'+( ll[globalOpts.lifestyle]||globalOpts.lifestyle)+'"',v:CITY_DATA[life].name},
+    {k:'tax',lbl:'Lowest tax burden',v:CITY_DATA[tax].name+' ('+fmtPct(allResults[tax].taxResult.effectiveRate*100)+' effective)'},
+    {k:'shield',lbl:'Lowest crime',v:CITY_DATA[safe].name},
+  ];
+  if(globalOpts.children>0){
+    const bestCCB=[...selectedCities].sort((a,b)=>allResults[b].ccb-allResults[a].ccb)[0];
+    items.push({k:'baby',lbl:'Best child benefit',v:CITY_DATA[bestCCB].name+' ('+fmt(allResults[bestCCB].ccb)+'/yr)'});
+  }
+  return '<div class="lpicks au d1"><div class="lpicks-title">'+fi('target',18)+' Personalised picks</div><div class="lp-grid">'+items.map(it=>'<div class="lp-item"><div class="lp-ico">'+fi(it.k,15)+'</div><div><span class="lp-key">'+it.lbl+'</span><span class="lp-val">'+it.v+'</span></div></div>').join('')+'</div></div>';
+}
+
+function renderMainCard(keys,recKey,cur,opts){
+  const tabs=[
+    {id:'overview',icon:'chart',label:'Overview'},
+    {id:'tax',icon:'tax',label:'Tax & Income'},
+    {id:'housing',icon:'house',label:'Housing'},
+    {id:'costs',icon:'list',label:'Costs'},
+    {id:'quality',icon:'sun',label:'Quality of Life'},
+    {id:'jobs',icon:'job',label:'Jobs'},
+    {id:'immigration',icon:'globe',label:'Immigration'},
+    {id:'rentbuy',icon:'bank',label:'Rent vs Buy'},
+    {id:'savings',icon:'save',label:'Savings Plan'},
+    {id:'checklist',icon:'checklist',label:'Checklist'},
+  ];
+  let html='<div class="card au d2"><div class="card-head"><div class="card-icon">'+fi('chart',18)+'</div><div><div class="card-title">Full Comparison — 10 tabs</div><div class="card-sub">Overview · Tax · Housing · Costs · Quality of Life · Jobs · Immigration · Rent vs Buy · Savings Plan · Checklist</div></div></div><div class="card-body">';
+  html+='<div class="tab-bar">';
+  tabs.forEach((t,i)=>html+=`<button class="tab-btn${i===0?' active':''}" onclick="switchTab(this,'tab-${t.id}')">${fi(t.icon,13)} ${t.label}</button>`);
+  html+='</div>';
+  html+=`<div class="tab-panel active" id="tab-overview">${renderOverview(keys,recKey,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-tax">${renderTaxTab(keys,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-housing">${renderHousingTab(keys,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-costs">${renderCostsTab(keys,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-quality">${renderQualityTab(keys)}</div>`;
+  html+=`<div class="tab-panel" id="tab-jobs">${renderJobsTab(keys,opts.profession,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-immigration">${renderImmigrationTab(keys)}</div>`;
+  html+=`<div class="tab-panel" id="tab-rentbuy">${renderRentBuyTab(keys,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-savings">${renderSavingsTab(keys,opts,cur)}</div>`;
+  html+=`<div class="tab-panel" id="tab-checklist">${renderChecklist()}</div>`;
+  html+='</div></div>';
+  return html;
+}
+
+function switchTab(btn,panelId){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById(panelId).classList.add('active');
+}
+function switchCityTab(tabName,cityKey,idx){
+  const parent=document.getElementById('tab-'+tabName);
+  parent.querySelectorAll('.ctab').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  parent.querySelectorAll('.ctab-panel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById(tabName+'_'+cityKey);if(panel)panel.classList.add('active');
+}
+
+function renderOverview(keys,recKey,cur){
+  const rows=[
+    ['Net monthly income',k=>fmt(allResults[k].netMonthly,cur)],
+    ['Effective tax rate',k=>`${fmtPct(allResults[k].taxResult.effectiveRate*100)} <span class="badge ${taxCls(CITY_DATA[k].taxes.level)}">${CITY_DATA[k].taxes.level}</span>`],
+    ['Monthly rent',k=>fmt(allResults[k].costs.rent,cur)],
+    ['Total monthly cost',k=>fmt(allResults[k].costs.total,cur)],
+    ['Housing % of net',k=>{const p=allResults[k].housingPct;return`<span class="badge ${p<=30?'bg':p<=45?'by':'br'}">${fmtPct(p)}</span>`}],
+    ['Total cost % of net',k=>{const p=allResults[k].totalCostPct;return`<span class="badge ${p<=65?'bg':p<=85?'by':'br'}">${fmtPct(p)}</span>`}],
+    ['Child Benefit CCB',k=>allResults[k].ccb>0?fmt(allResults[k].ccb,cur)+'/yr':'N/A'],
+    ['Sales tax',k=>CITY_DATA[k].taxes.gst_hst_label],
+    ['Health card wait',k=>allResults[k].waitMonths>0?allResults[k].waitMonths+' months':'Immediate'],
+    ['Housing pressure',k=>`<span class="badge ${CITY_DATA[k].housing.pressure.includes('Very')?'br':CITY_DATA[k].housing.pressure.includes('Low')?'bg':'by'}">${CITY_DATA[k].housing.pressure}</span>`],
+    ['Savings runway',k=>allResults[k].runway+' months'],
+    ['Move-in cash needed',k=>fmt(allResults[k].moveInCash,cur)],
+    ['Total needed before move',k=>fmt(allResults[k].totalNeeded,cur)],
+    ['Readiness',k=>`<span class="badge ${rdCls(allResults[k])}">${allResults[k].readiness.label}</span>`],
+  ];
+  let html='<div class="tbl-wrap"><table><thead><tr><th>Metric</th>';
+  keys.forEach(k=>html+=`<th class="${k===recKey?'rec-th':''}"><span class="th-city">${CITY_DATA[k].name}${k===recKey?' ★':''}</span></th>`);
+  html+='</tr></thead><tbody>';
+  rows.forEach(([lbl,fn])=>{html+=`<tr><td>${lbl}</td>`;keys.forEach(k=>html+=`<td class="${k===recKey?'rec-td':''}">${fn(k)}</td>`);html+='</tr>';});
+  html+='</tbody></table></div>';
+  html+='<div class="pcards">'+keys.map(key=>{
+    const r=allResults[key],c=CITY_DATA[key],isRec=key===recKey,hp=r.housingPct;
+    return '<div class="pcard '+(isRec?'rec':'')+'"><div class="pcard-top"><div class="pc-flag-bg">'+c.flag+'</div>'+(isRec?'<div class="pc-recbadge">'+fi('check',9)+' Top Pick</div>':'')+'<div class="pc-city">'+c.name+'</div><div class="pc-prov">'+c.provFull+'</div></div>'
+      +'<div class="pc-body">'
+      +'<div class="pc-row"><span class="pk">'+fi('money',11)+' Net monthly</span><span class="pv">'+fmt(r.netMonthly,cur)+'</span></div>'
+      +'<div class="pc-row"><span class="pk">'+fi('house',11)+' Monthly rent</span><span class="pv">'+fmt(r.costs.rent,cur)+'</span></div>'
+      +'<div class="pc-row"><span class="pk">'+fi('list',11)+' Total costs</span><span class="pv">'+fmt(r.costs.total,cur)+'</span></div>'
+      +'<div class="pc-row"><span class="pk">Rent share</span><span class="pv" style="color:'+barClr(hp)+'">'+fmtPct(hp)+'</span></div>'
+      +'<div class="pc-bar-track"><div class="pc-bar" style="width:'+Math.min(hp,100)+'%;background:'+barClr(hp)+'"></div></div>'
+      +'<div class="pc-divider"></div>'
+      +'<div class="pc-row"><span class="pk">'+fi('tax',11)+' Tax rate</span><span class="pv">'+fmtPct(r.taxResult.effectiveRate*100)+'</span></div>'
+      +'<div class="pc-row"><span class="pk">CCB benefit</span><span class="pv" style="color:var(--green)">'+(r.ccb>0?fmt(r.ccb,cur)+'/yr':'N/A')+'</span></div>'
+      +'<div class="pc-row"><span class="pk">Readiness</span><span class="badge '+rdCls(r)+'">'+r.readiness.label+'</span></div>'
+      +'</div><div class="pc-why">'+c.why+'</div></div>';
+  }).join('')+'</div>';
+  return html;
+}
+
+function renderTaxTab(keys,cur){
+  return '<div class="city-tab-bar">'+keys.map((k,i)=>`<button class="ctab${i===0?' active':''}" onclick="switchCityTab('tax','${k}',${i})">${CITY_DATA[k].flag} ${CITY_DATA[k].name}</button>`).join('')+'</div>'+
+  keys.map((key,i)=>{
+    const r=allResults[key],t=r.taxResult,c=CITY_DATA[key];
+    return `<div class="ctab-panel${i===0?' active':''}" id="tax_${key}">
+      <div class="two-col">
+        <div class="income-breakdown">
+          <div class="ib-title">${fi('tax',14)} 2024 Tax Breakdown — ${c.name}</div>
+          <div class="ib-row"><span>Gross annual income</span><span>${fmt(t.grossAnnual,cur)}</span></div>
+          <div class="ib-row"><span>Federal income tax</span><span class="ib-minus">− ${fmt(t.fedTax,cur)}</span></div>
+          <div class="ib-row"><span>Provincial tax (${c.provFull})</span><span class="ib-minus">− ${fmt(t.provTax,cur)}</span></div>
+          <div class="ib-row"><span>CPP contributions</span><span class="ib-minus">− ${fmt(t.cpp,cur)}</span></div>
+          <div class="ib-row"><span>EI premiums</span><span class="ib-minus">− ${fmt(t.ei,cur)}</span></div>
+          ${r.ccb>0?`<div class="ib-row"><span>Canada Child Benefit</span><span class="ib-plus">+ ${fmt(r.ccb,cur)}/yr</span></div>`:''}
+          <div class="ib-row"><span>Net monthly take-home</span><span>${fmt(r.netMonthly,cur)}</span></div>
+        </div>
+        <div>
+          <div class="income-breakdown" style="margin-bottom:1rem">
+            <div class="ib-title">${fi('info',14)} Summary</div>
+            <div class="ib-row"><span>Effective rate</span><span><strong>${fmtPct(t.effectiveRate*100)}</strong></span></div>
+            <div class="ib-row"><span>Provincial level</span><span><span class="badge ${taxCls(c.taxes.level)}">${c.taxes.level}</span></span></div>
+            <div class="ib-row"><span>Sales tax</span><span>${c.taxes.gst_hst_label}</span></div>
+            <div class="ib-row"><span>Land transfer tax</span><span>${c.housing.property_transfer_tax_rate===0?'<span class="badge bg">None</span>':'~'+fmtPct(c.housing.property_transfer_tax_rate*100)}</span></div>
+          </div>
+          <div class="what-if">
+            <div class="wi-label">What-if income scenarios</div>
+            <div class="wi-row">${[50000,75000,100000,125000,150000].map(inc=>`<button class="wi-btn" onclick="showWhatIf('${key}',${inc},'${cur}',this)">${fmt(inc)}</button>`).join('')}</div>
+            <div class="wi-result" id="wi_${key}" style="color:var(--text3);font-size:12px">Click an income to see the impact.</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showWhatIf(cityKey,income,cur,btn){
+  btn.parentElement.querySelectorAll('.wi-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const r=calculatePerCity(cityKey,{...globalOpts,income,rentOverride:allResults[cityKey].costs.rent});
+  document.getElementById('wi_'+cityKey).innerHTML='At '+fmt(income,cur)+' gross: net monthly = <strong style="color:var(--green)">'+fmt(r.netMonthly,cur)+'</strong> &middot; effective rate = '+fmtPct(r.taxResult.effectiveRate*100)+' &middot; housing = '+fmtPct(r.housingPct)+' of income &middot; readiness: <span class="badge '+rdCls(r)+'">'+r.readiness.label+'</span>';
+}
+
+function renderHousingTab(keys,cur){
+  return '<div class="rvb-grid">'+keys.map(key=>{
+    const c=CITY_DATA[key],h=c.housing,r=allResults[key];
+    return '<div class="rvb-card"><div class="rvb-city">'+fi('house',14)+' '+c.name+'</div>'
+      +'<div class="rvb-row"><span class="rk">1-bed range</span><span class="rv">'+fmt(h.one_bed_min,cur)+'–'+fmt(h.one_bed_max,cur)+'/mo</span></div>'
+      +'<div class="rvb-row"><span class="rk">2-bed range</span><span class="rv">'+fmt(h.two_bed_min,cur)+'–'+fmt(h.two_bed_max,cur)+'/mo</span></div>'
+      +'<div class="rvb-row"><span class="rk">Your chosen rent</span><span class="rv" style="color:var(--green)">'+fmt(r.costs.rent,cur)+'/mo</span></div>'
+      +'<div class="rvb-row"><span class="rk">Rent % of net income</span><span class="rv"><span class="badge '+(r.housingPct<=30?'bg':r.housingPct<=45?'by':'br')+'">'+fmtPct(r.housingPct)+'</span></span></div>'
+      +'<div class="rvb-row"><span class="rk">Housing pressure</span><span class="rv"><span class="badge '+(h.pressure.includes('Very')?'br':h.pressure.includes('Low')?'bg':'by')+'">'+h.pressure+'</span></span></div>'
+      +'<div class="rvb-row"><span class="rk">Avg condo fee</span><span class="rv">'+fmt(h.avg_condo_fee,cur)+'/mo</span></div>'
+      +'<div class="rvb-row"><span class="rk">Avg home price</span><span class="rv">'+fmt(h.avg_home_price,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Land transfer tax</span><span class="rv">'+(h.property_transfer_tax_rate===0?'<span class="badge bg">None</span>':'~'+fmtPct(h.property_transfer_tax_rate*100)+' of price')+'</span></div>'
+      +'</div>';
+  }).join('')+'</div><div class="info-box">'+fi('info',14)+'<div><strong>Rule of thumb:</strong> Keep housing under 30% of net income. 30–45% is manageable. Above 45% is financially stressful for most households.</div></div>';
+}
+
+function renderCostsTab(keys,cur){
+  const costKeys=[['rent','Rent'],['food','Groceries'],['utilities','Utilities + internet + phone'],['transit','Transit pass'],['dining','Dining out'],['gym','Gym'],['dental','Dental & vision'],['childcare','Childcare']];
+  let html='<div class="tbl-wrap"><table><thead><tr><th>Cost item</th>';
+  keys.forEach(k=>html+=`<th><span class="th-city">${CITY_DATA[k].name}</span></th>`);
+  html+='</tr></thead><tbody>';
+  costKeys.forEach(([ckey,clabel])=>{html+=`<tr><td>${clabel}</td>`;keys.forEach(k=>{const v=allResults[k].costs[ckey];html+=`<td>${v>0?fmt(v,cur):'-'}</td>`;});html+='</tr>';});
+  html+='<tr style="font-weight:700"><td>Total monthly</td>';
+  keys.forEach(k=>html+=`<td style="color:var(--green)">${fmt(allResults[k].costs.total,cur)}</td>`);
+  html+='</tr></tbody></table></div>';
+  const maxCost=Math.max(...keys.map(k=>allResults[k].costs.total));
+  html+='<div style="margin-top:1rem"><div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem">Cost comparison</div>'+keys.map(k=>{const t=allResults[k].costs.total;return '<div class="pbar-row"><span class="pbar-label">'+CITY_DATA[k].name+'</span><div class="pbar-track"><div class="pbar-fill" style="width:'+(t/maxCost*100).toFixed(1)+'%"></div></div><span class="pbar-val">'+fmt(t,cur)+'</span></div>';}).join('')+'</div>';
+  return html;
+}
+
+function renderQualityTab(keys){
+  return '<div class="city-tab-bar">'+keys.map((k,i)=>`<button class="ctab${i===0?' active':''}" onclick="switchCityTab('quality','${k}',${i})">${CITY_DATA[k].flag} ${CITY_DATA[k].name}</button>`).join('')+'</div>'+
+  keys.map((key,i)=>{
+    const c=CITY_DATA[key],l=c.lifestyle;
+    const items=[
+      {ic:'walk',label:'Walkability',val:l.walkability+'/100',score:l.walkability},
+      {ic:'bus',label:'Transit',val:l.transit_score+'/5',score:l.transit_score*20},
+      {ic:'sun',label:'Climate',val:l.climate_score+'/5',score:l.climate_score*20},
+      {ic:'air',label:'Air quality',val:'Index '+l.air_quality_index,score:Math.max(0,100-l.air_quality_index*2)},
+      {ic:'shield',label:'Safety',val:'Crime '+l.crime_index+'/100',score:Math.max(0,100-l.crime_index)},
+      {ic:'tree',label:'Parks',val:l.parks_per_capita,score:{Low:30,Medium:55,High:75,'Very High':90}[l.parks_per_capita]||50},
+      {ic:'wifi',label:'Internet',val:l.internet_speed_mbps+'Mbps',score:Math.min(100,l.internet_speed_mbps/5)},
+      {ic:'people',label:'Newcomer support',val:l.newcomer_score+'/5',score:l.newcomer_score*20},
+    ];
+    return '<div class="ctab-panel'+(i===0?' active':'')+'" id="quality_'+key+'">'
+      +'<div class="quality-grid">'+items.map(s=>'<div class="qcard"><div class="qcard-icon">'+fi(s.ic,28)+'</div><div class="qcard-label">'+s.label+'</div><div class="qcard-val">'+s.val+'</div><div class="pc-bar-track" style="margin-top:.5rem"><div class="pc-bar" style="width:'+s.score+'%;background:'+(s.score>=70?'var(--green)':s.score>=40?'var(--amber)':'var(--red)')+'"></div></div></div>').join('')+'</div>'
+      +'<div style="margin-top:1.25rem"><div class="rvb-card"><div class="rvb-city">'+fi('globe',14)+' Lifestyle profile</div>'
+      +'<div class="rvb-row"><span class="rk">Climate</span><span class="rv" style="font-size:11px;text-align:right;max-width:300px">'+l.climate+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Transit</span><span class="rv" style="font-size:11px;text-align:right;max-width:300px">'+l.transit+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Healthcare</span><span class="rv" style="font-size:11px;text-align:right;max-width:300px">'+l.healthcare_wait+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Newcomers</span><span class="rv" style="font-size:11px;text-align:right;max-width:300px">'+l.newcomer+'</span></div>'
+      +'</div></div></div>';
+  }).join('');
+}
+
+function renderJobsTab(keys,profession,cur){
+  return '<div class="job-grid">'+keys.map(key=>{
+    const c=CITY_DATA[key],l=c.lifestyle;
+    const profSal=profession&&l.avg_salary_by_role[profession]?l.avg_salary_by_role[profession]:null;
+    return '<div class="job-card"><div class="job-city">'+fi('job',14)+' '+c.name+'</div>'
+      +(profSal?'<div style="padding:.5rem 0;margin-bottom:.5rem;border-bottom:1px solid var(--border)"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Your profession</div><div style="font-family:var(--head);font-size:20px;font-weight:700;color:var(--green)">'+fmt(profSal,cur)+'/yr</div></div>':'')
+      +'<div class="salary-row"><span class="sk">Software Developer</span><span class="sv">'+fmt(l.avg_salary_by_role.software_dev,cur)+'</span></div>'
+      +'<div class="salary-row"><span class="sk">Nurse</span><span class="sv">'+fmt(l.avg_salary_by_role.nurse,cur)+'</span></div>'
+      +'<div class="salary-row"><span class="sk">Teacher</span><span class="sv">'+fmt(l.avg_salary_by_role.teacher,cur)+'</span></div>'
+      +'<div class="salary-row"><span class="sk">Accountant</span><span class="sv">'+fmt(l.avg_salary_by_role.accountant,cur)+'</span></div>'
+      +'<div class="salary-row"><span class="sk">Engineer</span><span class="sv">'+fmt(l.avg_salary_by_role.engineer,cur)+'</span></div>'
+      +'<div style="margin-top:.75rem;font-size:11px;color:var(--text3)">Unemployment: <strong style="color:var(--text)">'+l.unemployment_rate+'%</strong></div>'
+      +'<div style="font-size:11px;color:var(--text3);margin-top:.3rem">Sectors: '+l.jobs+'</div>'
+      +'<div style="font-size:11px;color:var(--text3);margin-top:.3rem">Top employers: '+l.top_employers.slice(0,4).join(', ')+'</div>'
+      +'</div>';
+  }).join('')+'</div>';
+}
+
+function renderImmigrationTab(keys){
+  const visas=[
+    {name:'Express Entry — Federal Skilled Worker',desc:'Points-based CRS system. Fastest PR route for skilled workers. ~6 month processing target.',tags:['PR direct','Federal','Skilled workers']},
+    {name:'Provincial Nominee Program (PNP)',desc:'Provinces nominate workers for local needs. Nomination adds 600 CRS points — nearly guarantees selection.',tags:['Province-specific','Lower CRS ok']},
+    {name:'Atlantic Immigration Program (AIP)',desc:'Employer-supported pathway for NS, NB, PEI, and NL. Lower bar than Express Entry.',tags:['Halifax eligible','Employer needed']},
+    {name:'Canadian Experience Class (CEC)',desc:'For those already working in Canada on a work permit with 1+ year skilled experience.',tags:['Already in Canada','Work permit holders']},
+    {name:'Quebec Skilled Worker (QSWP)',desc:'Completely separate from federal Express Entry. Quebec selects its own. French essential.',tags:['Montréal only','French required']},
+  ];
+  let html='<div class="two-col"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem">'+fi('globe',13)+' Main pathways</div>';
+  html+=visas.map(v=>'<div class="visa-card"><div class="visa-name">'+v.name+'</div><div class="visa-desc">'+v.desc+'</div><div class="visa-tags">'+v.tags.map(t=>'<span class="badge bk">'+t+'</span>').join('')+'</div></div>').join('');
+  html+='</div><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem">'+fi('info',13)+' Per-city details</div>';
+  html+=keys.map(key=>{const c=CITY_DATA[key],im=c.immigration;
+    return '<div class="imm-card"><div class="imm-city">'+c.flag+' '+c.name+'</div>'
+      +'<div class="imm-row"><span class="ik">Nominee program</span><span class="iv">'+im.provincial_nominee+'</span></div>'
+      +'<div class="imm-row"><span class="ik">AIP advantage</span><span class="iv"><span class="badge '+(im.express_entry_score_advantage?'bg':'bk')+'">'+(im.express_entry_score_advantage?'Yes — priority':'Standard')+'</span></span></div>'
+      +'<div class="imm-row"><span class="ik">French required</span><span class="iv"><span class="badge '+(im.french_required?'br':'bg')+'">'+(im.french_required?'Yes — essential':'No')+'</span></span></div>'
+      +'<div class="imm-row"><span class="ik">Est. legal fees</span><span class="iv">'+fmt(im.legal_fee_estimate)+'</span></div>'
+      +'<div class="imm-row"><span class="ik">Credential risk</span><span class="iv">'+im.credential_risk_professions.join(', ')+'</span></div>'
+      +'</div>';
+  }).join('');
+  html+='<div class="warn-box">'+fi('warning',14)+'<div><strong>Credential recognition:</strong> Doctors, lawyers, engineers, nurses, and teachers must pass provincial re-certification. This can take 6–24+ months.</div></div></div></div>';
+  html+='<div style="margin-top:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;box-shadow:var(--shadow)">'
+    +'<div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem;display:flex;align-items:center;gap:6px">'+fi('travel',13)+' Typical immigration timeline</div>'
+    +'<div class="timeline">'
+    +'<div class="tl-item"><div class="tl-month">Now</div><div class="tl-text">Book language test (IELTS/CELPIP), get ECA degree assessment, gather police clearances from all countries you lived in.</div></div>'
+    +'<div class="tl-item"><div class="tl-month">Month 2–4</div><div class="tl-text">Create Express Entry profile, get CRS score. Consider PNP if score is low. AIP: find employer-sponsor.</div></div>'
+    +'<div class="tl-item"><div class="tl-month">Month 4–8</div><div class="tl-text">Receive Invitation to Apply (ITA). Submit full PR application within 60 days.</div></div>'
+    +'<div class="tl-item"><div class="tl-month">Month 8–14</div><div class="tl-text">Biometrics, medical exam, background checks. IRCC processing target: 6 months from ITA.</div></div>'
+    +'<div class="tl-item"><div class="tl-month">Month 12–18</div><div class="tl-text">Receive COPR. Land in Canada, activate Permanent Residence status.</div></div>'
+    +'<div class="tl-item"><div class="tl-month">Year 3–5</div><div class="tl-text">After 3 years as PR, eligible to apply for Canadian citizenship.</div></div>'
+    +'</div></div>';
+  return html;
+}
+
+function renderRentBuyTab(keys,cur){
+  return '<div class="rvb-grid">'+keys.map(key=>{
+    const rvb=allResults[key].rentVsBuy,c=CITY_DATA[key],r=allResults[key];
+    return '<div class="rvb-card"><div class="rvb-city">'+fi('house',14)+' '+c.name+'</div>'
+      +'<div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin:.6rem 0 .3rem">RENTING</div>'
+      +'<div class="rvb-row"><span class="rk">Monthly rent</span><span class="rv" style="color:var(--green)">'+fmt(r.costs.rent,cur)+'</span></div>'
+      +'<div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin:.6rem 0 .3rem">BUYING (avg. home)</div>'
+      +'<div class="rvb-row"><span class="rk">Avg. home price</span><span class="rv">'+fmt(rvb.avgHomePrice,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">20% down payment</span><span class="rv">'+fmt(rvb.downPayment20,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Monthly mortgage</span><span class="rv">'+fmt(rvb.monthlyMortgage,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">+ Condo fee</span><span class="rv">'+fmt(rvb.condoFee,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Total buy cost/mo</span><span class="rv" style="color:var(--amber)">'+fmt(rvb.totalBuyCost,cur)+'</span></div>'
+      +'<div class="rvb-row"><span class="rk">Buy cost % of income</span><span class="rv"><span class="badge '+(rvb.mortgageAsIncPct<=40?'bg':rvb.mortgageAsIncPct<=60?'by':'br')+'">'+fmtPct(rvb.mortgageAsIncPct)+'</span></span></div>'
+      +'<div class="info-box" style="margin-top:.6rem;padding:.5rem .7rem">'+fi(rvb.rentSaving>0?'info':'warning',13)+(rvb.rentSaving>0?'Renting saves':'Buying saves')+' ~'+fmt(Math.abs(rvb.rentSaving),cur)+'/mo vs '+(rvb.rentSaving>0?'buying':'renting')+'.</div>'
+      +'</div>';
+  }).join('')+'</div><div class="info-box">'+fi('info',14)+'<div>Mortgage at 6.5%, 25-year amortisation, 20% down. Buying also requires land transfer tax (0–2%), inspection (~$500), legal fees (~$1,500). <strong style="color:var(--green)">Alberta has no land transfer tax.</strong></div></div>';
+}
+
+function renderSavingsTab(keys,opts,cur){
+  const months=opts.targetMonths||12;
+  return '<div class="splan"><div class="splan-title">'+fi('save',18)+' Monthly savings to move in '+months+' months</div>'
+    +'<div class="splan-grid">'+keys.map(key=>{
+      const r=allResults[key],c=CITY_DATA[key];
+      const needed=r.shortfall>0?calcMonthlySavingsPlan(r.shortfall,months):0;
+      return '<div class="sp-card"><div class="sp-city">'+c.flag+' '+c.name+'</div>'
+        +'<div class="sp-num" style="color:'+(r.shortfall>0?'var(--navy)':'var(--green)')+'">'+(r.shortfall>0?fmt(needed,cur)+'/mo':'Ready ✓')+'</div>'
+        +'<div class="sp-label">'+(r.shortfall>0?'save '+fmt(r.shortfall,cur)+' over '+months+'mo':'Savings cover the full buffer')+'</div>'
+        +'<div style="margin-top:.75rem;font-size:11px;color:var(--text3);line-height:1.9">'
+        +'Move-in cash: '+fmt(r.moveInCash,cur)+'<br>'
+        +'3-month buffer: '+fmt(r.buffer3mo,cur)+'<br>'
+        +'Total needed: '+fmt(r.totalNeeded,cur)+'<br>'
+        +'Your savings: '+fmt(opts.savings,cur)+'<br>'
+        +'<span style="color:'+(r.shortfall>0?'var(--red)':'var(--green)')+';font-weight:600">Shortfall: '+(r.shortfall>0?fmt(r.shortfall,cur):"None — you're go!")+'</span><br>'
+        +'Runway: <strong>'+r.runway+' months</strong>'
+        +'</div></div>';
+    }).join('')+'</div></div>'
+    +'<div class="info-box" style="margin-top:1rem">'+fi('info',14)+'<div><strong>Move-in cash</strong> = first month rent + deposit + utility setup ($200) + moving costs + health insurance gap if applicable.<br><strong>3-month buffer</strong> = 3× monthly spend — standard cushion for new arrivals in Canada.</div></div>';
+}
+
+function renderChecklist(){
+  const phases=[
+    {phase:'12+ months before',items:['Research immigration pathway (Express Entry, PNP, AIP, QSWP)','Book language test — IELTS Academic or CELPIP General','Get Educational Credential Assessment (ECA) from WES or IQAS','Gather police clearances from every country you lived in','Begin saving toward your move-in target','Research credential recognition if in a regulated profession']},
+    {phase:'6–12 months before',items:['Create your Express Entry profile in the IRCC portal','Connect with a licensed RCIC immigration consultant or lawyer','Research target city neighbourhoods — Reddit, Google Maps, Facebook groups','Join newcomer communities (r/ImmigrationCanada, r/PersonalFinanceCanada)','Study French if considering Montréal or bilingual Ottawa roles','Understand your Canadian tax obligations vs your home country']},
+    {phase:'3–6 months before',items:['Submit full PR application after receiving Invitation to Apply (ITA)','Complete biometrics and medical examination','Start LinkedIn job search — connect with Canadian recruiters','Get international moving quotes from 3+ companies','Decide what to ship, sell, store, or donate','Notify your employer and plan your departure date']},
+    {phase:'1–3 months before',items:['Receive COPR (Confirmation of Permanent Residence)','Book one-way flights','Arrange temporary housing (Airbnb, extended stay) for first 2–4 weeks','Open Canadian bank account remotely (RBC, TD, Scotiabank)','Notify your home-country bank of your move','Get international driving record (IDR) for licence conversion']},
+    {phase:'Arrival week',items:['Land in Canada — declare PR status at port of entry','Apply for Social Insurance Number (SIN) at Service Canada','Apply for provincial health card (bring PR documents + proof of address)','Get Canadian SIM card (Koodo, Fido, or Telus prepaid)','Open chequing account if not done remotely','Visit a settlement agency — free services in every city']},
+    {phase:'First month',items:['Find permanent apartment — attend viewings, sign a lease','Apply for Canada Child Benefit (CCB) via CRA My Account if applicable','Convert your driving licence at the provincial registry','Register children at the local public school (free)','Register with a family doctor or walk-in clinic','Apply for provincial benefits you qualify for (dental, vision, low-income)']},
+  ];
+  let html='<div class="checklist" id="theChecklist">';
+  phases.forEach((p,pi)=>{
+    html+='<div class="cl-phase">'+p.phase+'</div>';
+    p.items.forEach((item,ii)=>{
+      const id='cl_'+pi+'_'+ii;
+      html+='<label class="cl-item" id="cll_'+id+'"><input type="checkbox" id="'+id+'" onchange="toggleCheck(\''+id+'\')"><span>'+item+'</span></label>';
+    });
+  });
+  html+='</div><div style="margin-top:1rem;font-size:12px;color:var(--text3)">Check items off as you complete them. <button onclick="exportChecklist()" style="background:none;border:none;color:var(--green);cursor:pointer;font-size:12px;text-decoration:underline;font-family:var(--sans);font-weight:600">Export as text file ↓</button></div>';
+  return html;
+}
+
+function renderFooter(){
+  return '<div class="rep-footer"><div>All figures are estimates based on publicly available 2024–2025 data. Tax calculations use actual 2024 federal and provincial brackets including CPP, EI, and the Basic Personal Amount. Always verify with a licensed Canadian accountant, RCIC immigration consultant, and local real estate agent before making final decisions.</div><button class="restart-btn" onclick="restart()">'+fi('restart',14)+' Start over with different cities</button></div>';
+}
+
+function toggleCheck(id){const lbl=document.getElementById('cll_'+id);if(lbl)lbl.classList.toggle('checked',document.getElementById(id).checked);}
+function downloadCSV(){
+  const keys=selectedCities,opts=globalOpts;
+  const rows=[['City','Province','Gross Income CAD','Effective Tax %','Net Monthly CAD','Monthly Rent','Total Monthly','Housing % Net','Total % Net','CCB Annual','Move-in Cash','Total Needed','Your Savings','Shortfall','Readiness']];
+  keys.forEach(k=>{const r=allResults[k],c=CITY_DATA[k],t=r.taxResult;rows.push([c.name,c.provFull,Math.round(t.grossAnnual),(t.effectiveRate*100).toFixed(1)+'%',Math.round(r.netMonthly),Math.round(r.costs.rent),Math.round(r.costs.total),r.housingPct.toFixed(1)+'%',r.totalCostPct.toFixed(1)+'%',Math.round(r.ccb),Math.round(r.moveInCash),Math.round(r.totalNeeded),opts.savings,Math.max(0,Math.round(r.shortfall)),r.readiness.label]);});
+  download('move-to-canada.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+}
+function downloadJSON(){
+  const out={generated:new Date().toISOString(),income:globalOpts.income,cities:{}};
+  selectedCities.forEach(k=>{const r=allResults[k],c=CITY_DATA[k],t=r.taxResult;out.cities[k]={city:c.name,province:c.provFull,netMonthly:Math.round(r.netMonthly),effectiveRatePct:+(t.effectiveRate*100).toFixed(1),totalMonthlyCost:Math.round(r.costs.total),readiness:r.readiness.label};});
+  download('move-to-canada.json',JSON.stringify(out,null,2),'application/json');
+}
+function downloadHTML(){download('move-to-canada-report.html',document.documentElement.outerHTML,'text/html');}
+function exportChecklist(){
+  let text='CANADA RELOCATION CHECKLIST\nGenerated: '+new Date().toLocaleDateString()+'\n';
+  document.querySelectorAll('.cl-phase,.cl-item').forEach(el=>{
+    if(el.classList.contains('cl-phase')){text+='\n\n== '+el.childNodes[0].textContent.trim()+' ==\n';}
+    else{const cb=el.querySelector('input'),sp=el.querySelector('span');text+=(cb&&cb.checked?'[x] ':'[ ] ')+(sp?sp.textContent.trim():'')+'\n';}
+  });
+  download('canada-checklist.txt',text,'text/plain');
+}
+function download(filename,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=filename;a.click();}
+
+function goStep(n){
+  if(n===2){if(selectedCities.length<2){alert('Select at least 2 cities.');return;}buildRentOverrides();}
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  for(let i=1;i<=4;i++){
+    const ns=document.getElementById('ns'+i);if(!ns)continue;
+    ns.classList.remove('active','done');
+    if(i<n)ns.classList.add('done');else if(i===n)ns.classList.add('active');
+  }
+  if(n===1)document.getElementById('heroSection').style.display='';
+  else document.getElementById('heroSection').style.display='none';
+}
+function restart(){
+  selectedCities=[];allResults={};
+  document.querySelectorAll('.ccheck input').forEach(cb=>cb.checked=false);
+  ['income','income2','savings'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cityHint').textContent='';
+  document.getElementById('heroSection').style.display='';
+  goStep(1);
+}
+boot();
+
+/* ----- Count-up motion for hero stats ----- */
+(function(){
+  const els=document.querySelectorAll('.hs-num');
+  els.forEach(el=>{
+    const target=parseInt(el.textContent,10)||0;
+    el.textContent='0';
+    let start=null,dur=900;
+    function step(ts){
+      if(!start) start=ts;
+      const p=Math.min(1,(ts-start)/dur);
+      const e=1-Math.pow(1-p,3); /* ease-out cubic */
+      el.textContent=Math.round(target*e).toString();
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent=target.toString();
+    }
+    requestAnimationFrame(step);
+  });
+})();
+
+</script>
+</body>
+</html>
+<style id="__om-edit-overrides">
+#cityGrid [for="city_toronto"] >.city-flag { margin: 1px 0px 2px !important }
+#cityGrid [for="city_toronto"] >.city-flag { margin: 10px 0px 2px !important }
+#cityGrid [for="city_toronto"] >.city-flag { margin: 100px 0px 2px !important }
+#cityGrid [for="city_toronto"] >.city-flag { margin: 1px 0px 2px !important }
+#cityGrid [for="city_toronto"] >.city-flag { margin: 0px 0px 2px !important }
+</style>
